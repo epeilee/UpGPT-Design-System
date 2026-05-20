@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: #FCFBF7; padding: 28px; font-family: var(--font-ui); }
+  .brand-section { margin-bottom: 32px; }
+  .brand-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #AAA; font-family: var(--font-number); margin-bottom: 12px;
+  }
+  .logo-row { display: flex; gap: 16px; align-items: stretch; flex-wrap: wrap; }
+  .logo-card {
+    background: #fff; border: 1px solid #E8E8E8; border-radius: 8px;
+    padding: 28px 36px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; min-width: 200px;
+  }
+  .logo-card.dark { background: #044958; border-color: #044958; }
+  .logo-card.dark-neutral { background: #222; border-color: #222; }
+  .logo-card.small { padding: 16px 24px; }
+  .card-label {
+    font-size: 10px; color: #AAA; font-family: var(--font-number);
+    letter-spacing: .5px; text-align: center;
+  }
+  .logo-card.dark .card-label,
+  .logo-card.dark-neutral .card-label { color: rgba(255,255,255,.4); }
+  .divider { border: none; border-top: 1px solid #E8E8E8; margin: 8px 0 32px; }
+</style></head><body>
+
+<!-- UpAgent -->
+<div class="brand-section">
+  <div class="brand-label">UpAgent</div>
+  <div class="logo-row">
+    <div class="logo-card">
+      <img src="../assets/upagent-logo.png" style="height:40px; width:auto">
+      <span class="card-label">Light · Full</span>
+    </div>
+    <div class="logo-card dark">
+      <img src="../assets/upagent-logo.png" style="height:40px; width:auto">
+      <span class="card-label">Dark · Full</span>
+    </div>
+    <div class="logo-card dark-neutral">
+      <img src="../assets/upagent-logo.png" style="height:40px; width:auto">
+      <span class="card-label">Dark Neutral · Full</span>
+    </div>
+    <div class="logo-card small">
+      <img src="../assets/upagent-logo.png" style="height:22px; width:auto">
+      <span class="card-label">Small · 22px</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- UpGPT -->
+<div class="brand-section">
+  <div class="brand-label">UpGPT</div>
+  <div class="logo-row">
+    <div class="logo-card">
+      <img src="../assets/upgpt-logo.svg" style="height:40px">
+      <span class="card-label">Light · Full</span>
+    </div>
+    <div class="logo-card dark">
+      <img src="../assets/upgpt-logo.svg" style="height:40px">
+      <span class="card-label">Dark · Full</span>
+    </div>
+    <div class="logo-card dark-neutral">
+      <img src="../assets/upgpt-logo.svg" style="height:40px">
+      <span class="card-label">Dark Neutral · Full</span>
+    </div>
+    <div class="logo-card small">
+      <img src="../assets/upgpt-logo.svg" style="height:22px">
+      <span class="card-label">Small · 22px</span>
+    </div>
+  </div>
+</div>
+
+</body></html>

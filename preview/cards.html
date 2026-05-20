@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:40px 28px;background:#F4F4F4;font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif;color:#222}
+  h3{font-family:"Roboto",sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:#888;margin:0 0 20px;text-transform:uppercase}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;max-width:1000px}
+  .slot{display:flex;flex-direction:column;gap:12px}
+  .cap-title{font-size:12px;font-weight:700;color:#222;letter-spacing:.5px}
+  .cap-spec{font-size:10px;color:#888;font-family:"Roboto",sans-serif;letter-spacing:.5px;margin-top:2px}
+
+  .card{
+    background:#FFFFFF;
+    padding:18px 16px;
+    min-height:116px;
+    display:flex;flex-direction:column;gap:6px;justify-content:space-between;
+    /* Center grey shadow */
+    box-shadow: 0 0 8px 0 rgba(153,153,153,0.50);
+    transition: transform .22s ease, box-shadow .22s ease;
+    cursor:pointer;
+    transform-origin:center;
+    border: 0 solid transparent;
+  }
+  /* Row 1: no border */
+  .card.r4  { border-radius: 4px;  }
+  .card.r8  { border-radius: 8px;  }
+  .card.r16 { border-radius: 16px; }
+  .card:hover{
+    transform: scale(1.05);
+  }
+
+  /* Row 2: 1px blue border \u2014 cyan shadow on hover */
+  .card.bordered{
+    border: 1px solid #14C6DE;
+  }
+  .card.bordered:hover{
+    box-shadow: 0 0 8px 0 #96F1FD;
+  }
+
+  .card-title{font-size:15px;font-weight:700;color:#222;letter-spacing:.5px}
+  .card-body{font-size:12px;color:#666;line-height:1.6;letter-spacing:.5px}
+  .thumb{height:48px;background:linear-gradient(135deg,#DFEAF3,#C3DBF0);opacity:.9}
+  .card.r4  .thumb{ border-radius:3px }
+  /* ── Spec table ── */
+  .spec-table{border-collapse:collapse;width:100%;margin-bottom:28px}
+  .spec-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#AAA;font-family:"Roboto",sans-serif;padding:6px 12px;border-bottom:1px solid #E8E8E8}
+  .spec-table td{font-size:12px;color:#444;padding:8px 12px;border-bottom:1px solid #F0F0F0;font-family:"Roboto",sans-serif;vertical-align:top}
+  .spec-table td:first-child{font-weight:600;color:#222;width:160px}
+  .tag{display:inline-block;background:#F4F4F4;border-radius:3px;padding:1px 6px;font-size:11px;font-family:"Roboto",sans-serif;color:#555;margin-right:4px}
+  .spec-hr{border:none;border-top:1px solid #E8E8E8;margin:8px 0 28px}
+</style></head><body>
+
+<table class="spec-table">
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Background</td><td><span class="tag">#FFFFFF</span></td></tr>
+    <tr><td>Border</td><td>none — shadow only</td></tr>
+    <tr><td>Border radius</td><td><span class="tag">5px</span> default · <span class="tag">8px</span> medium · <span class="tag">16px</span> large</td></tr>
+    <tr><td>Shadow (rest)</td><td><span class="tag">0 0 8px rgba(153,153,153,0.5)</span></td></tr>
+    <tr><td>Shadow (hover)</td><td><span class="tag">0 2px 8px rgba(0,0,0,0.12)</span> + scale <span class="tag">1.05</span></td></tr>
+    <tr><td>Padding</td><td><span class="tag">16–18px</span></td></tr>
+    <tr><td>Transition</td><td><span class="tag">0.22s ease</span> transform + shadow</td></tr>
+    <tr><td>Rule</td><td>No border + shadow on same element — shadow only</td></tr>
+  </tbody>
+</table>
+<hr class="spec-hr">
+
+  <h3>Cards · radii × border · hover scale 105%</h3>
+
+  <div class="grid">
+
+    <!-- ===== Row 1: no border ===== -->
+    <div class="slot">
+      <div class="card r4"><div class="thumb"></div><div class="card-title">Radius 4</div><div class="card-body">No border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 4 (sm) · no border</div><div class="cap-spec">radius 4 · hover scale 1.05 · grey shadow</div></div>
+    </div>
+    <div class="slot">
+      <div class="card r8"><div class="thumb"></div><div class="card-title">Radius 8</div><div class="card-body">No border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 8 (md) · no border</div><div class="cap-spec">radius 8 · hover scale 1.05 · grey shadow</div></div>
+    </div>
+    <div class="slot">
+      <div class="card r16"><div class="thumb"></div><div class="card-title">Radius 16</div><div class="card-body">No border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 16 (lg) · no border</div><div class="cap-spec">radius 16 · hover scale 1.05 · grey shadow</div></div>
+    </div>
+
+    <!-- ===== Row 2: 1px #14C6DE border ===== -->
+    <div class="slot">
+      <div class="card r4 bordered"><div class="thumb"></div><div class="card-title">Radius 4</div><div class="card-body">1px blue border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 4 (sm) · border</div><div class="cap-spec">radius 4 · 1px #14C6DE · hover scale 1.05</div></div>
+    </div>
+    <div class="slot">
+      <div class="card r8 bordered"><div class="thumb"></div><div class="card-title">Radius 8</div><div class="card-body">1px blue border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 8 (md) · border</div><div class="cap-spec">radius 8 · 1px #14C6DE · hover scale 1.05</div></div>
+    </div>
+    <div class="slot">
+      <div class="card r16 bordered"><div class="thumb"></div><div class="card-title">Radius 16</div><div class="card-body">1px blue border · grey shadow</div></div>
+      <div><div class="cap-title">Default · 16 (lg) · border</div><div class="cap-spec">radius 16 · 1px #14C6DE · hover scale 1.05</div></div>
+    </div>
+
+  </div>
+
+  <p style="margin:28px 0 0;font-size:11px;color:#888;font-family:'Roboto',sans-serif;letter-spacing:.3px">Hover any card to preview the 105% scale. Rows 1\u20133 keep grey shadow; rows 4\u20136 switch to cyan glow.</p>
+
+</body></html>

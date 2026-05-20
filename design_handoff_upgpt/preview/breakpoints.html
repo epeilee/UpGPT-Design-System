@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; padding:28px; background:#fff; font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif; color:#222; }
+
+  h3 { font-family:"Roboto",sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; color:#888; margin:0 0 4px; text-transform:uppercase; }
+  .sub { font-size:11px; color:#999; font-family:"Roboto",sans-serif; letter-spacing:.3px; margin-bottom:28px; }
+
+  /* ── Breakpoint card ── */
+  .bp-card { margin-bottom:32px; }
+  .bp-header {
+    display:flex; align-items:center; gap:12px;
+    background:#F0F0F0; border-radius:4px 4px 0 0;
+    padding:8px 14px; margin-bottom:0;
+    border-bottom:2px solid #E0E0E0;
+  }
+  .bp-device-tag {
+    font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase;
+    font-family:"Roboto",sans-serif; color:#666;
+    background:#E0E0E0; padding:2px 8px; border-radius:3px;
+  }
+  .bp-figma-tag {
+    font-size:11px; font-family:"Roboto",sans-serif; color:#555; font-weight:500;
+  }
+  .bp-figma-tag span { color:#14C6DE; font-weight:700; }
+  .bp-body { background:#FAFAFA; border:1px solid #EBEBEB; border-top:none; border-radius:0 0 4px 4px; padding:16px 14px 18px; }
+  .bp-desc {
+    font-size:12px; color:#555; font-family:"Roboto",sans-serif; margin:0 0 4px;
+  }
+  .bp-rem {
+    font-size:11px; color:#999; font-family:"Roboto",sans-serif; margin:0 0 14px;
+  }
+
+  /* ── Layout diagram ── */
+  .layout-row { margin-bottom:12px; }
+  .layout-label {
+    font-size:10px; font-weight:700; letter-spacing:.5px; font-family:"Roboto",sans-serif;
+    color:#888; text-transform:uppercase; margin-bottom:5px;
+  }
+  .layout-bar {
+    display:flex; align-items:stretch; height:36px;
+    border-radius:3px; overflow:hidden; position:relative;
+    border:1px solid #E0E0E0;
+    background:#fff;
+  }
+
+  /* Segments */
+  .seg {
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px; font-family:"Roboto",sans-serif; font-weight:500;
+    white-space:nowrap; letter-spacing:.3px; padding:0 6px;
+    flex-shrink:0;
+  }
+  .seg-sidebar { background:#B8D8E8; color:#1D6080; border-right:1px solid #9ACCE0; }
+  .seg-content { background:#D6EBF5; color:#1D6080; flex:1; }
+  .seg-content.left  { justify-content:flex-start; padding-left:12px; }
+  .seg-content.center { justify-content:center; }
+  .seg-spacer { background:#EEF5FA; flex:1; }
+  .seg-drawer { background:#C8DCE8; color:#1D6080; border-left:1px solid #9ACCE0; }
+  .seg-drawer-float {
+    position:absolute; right:0; top:0; bottom:0;
+    background:rgba(180,215,235,.92);
+    border-left:2px dashed #7BBDD4;
+    color:#1D6080; font-size:10px; font-family:"Roboto",sans-serif; font-weight:500;
+    display:flex; align-items:center; padding:0 8px;
+    letter-spacing:.3px;
+    backdrop-filter:blur(2px);
+  }
+  .seg-drawer-float::before {
+    content:''; position:absolute; left:-1px; top:6px; bottom:6px;
+    width:2px; background:#7BBDD4;
+  }
+
+  /* Width scale — pixel ruler */
+  .ruler {
+    position:relative; height:18px; margin-top:3px; margin-bottom:2px;
+  }
+  .ruler-inner {
+    position:relative; width:100%; height:100%;
+    border-bottom:1px solid #DDD;
+  }
+  .ruler-tick {
+    position:absolute; bottom:0; display:flex; flex-direction:column; align-items:center;
+  }
+  .ruler-tick::after {
+    content:''; display:block; width:1px; height:5px; background:#CCC;
+  }
+  .ruler-tick span {
+    font-size:9px; color:#AAA; font-family:"Roboto",sans-serif;
+    position:absolute; bottom:6px; transform:translateX(-50%);
+    white-space:nowrap;
+  }
+
+  /* Annotation row under bar */
+  .anno-row {
+    display:flex; font-size:10px; font-family:"Roboto",sans-serif;
+    color:#666; margin-top:4px; gap:0;
+  }
+  .anno { display:flex; align-items:flex-start; gap:3px; }
+  .anno .dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; margin-top:1px; }
+  .anno .dot.sidebar { background:#B8D8E8; }
+  .anno .dot.content { background:#D6EBF5; }
+  .anno .dot.drawer  { background:#C8DCE8; }
+  .anno .dot.float   { background:rgba(180,215,235,.85); border:1px dashed #7BBDD4; }
+  .anno .dot.spacer  { background:#EEF5FA; border:1px solid #DDE8F0; }
+  .anno .lbl { letter-spacing:.2px; line-height:1.4; }
+  .anno .px { font-weight:700; color:#14C6DE; }
+  .anno-sep { flex:1; }
+
+  /* ── Range table ── */
+  .range-table { border-collapse:collapse; width:100%; margin-top:18px; font-size:11px; font-family:"Roboto",sans-serif; }
+  .range-table th { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#AAA; padding:0 10px 6px 0; border-bottom:1px solid #E8E8E8; text-align:left; }
+  .range-table td { padding:7px 10px 7px 0; border-bottom:1px dashed #F0F0F0; color:#555; vertical-align:top; }
+  .range-table td.mono { font-family:"Roboto",sans-serif; font-weight:700; color:#14C6DE; font-size:12px; }
+  .range-table td.note { color:#888; font-size:11px; }
+  .badge {
+    display:inline-block; font-size:9px; font-weight:700; letter-spacing:.6px; text-transform:uppercase;
+    padding:2px 7px; border-radius:3px; font-family:"Roboto",sans-serif;
+  }
+  .badge-md { background:#E9F3F8; color:#1D6080; }
+  .badge-lg { background:#D6F7FF; color:#096E82; }
+  .badge-xl { background:#B5ECF4; color:#044958; }
+</style>
+</head>
+<body>
+
+<h3>Breakpoints · Admin</h3>
+<div class="sub">Desktop-only · 自適應螢幕大小規劃 · Media queries</div>
+
+<!-- ════════════════════════════════════════
+     MEDIUM — 1200–1439
+     ════════════════════════════════════════ -->
+<div class="bp-card">
+  <div class="bp-header">
+    <span class="bp-device-tag">桌機</span>
+    <span class="bp-figma-tag">Figma 製作尺寸：width <span>1200</span></span>
+  </div>
+  <div class="bp-body">
+    <p class="bp-desc">Medium devices &nbsp;·&nbsp; 1200 – 1439 px</p>
+    <p class="bp-rem">1 rem = 16px</p>
+
+    <!-- width:1200 -->
+    <div class="layout-row">
+      <div class="layout-label">width : 1200</div>
+      <div class="layout-bar" style="position:relative">
+        <div class="seg seg-sidebar" style="width:20%">240 · Left menu</div>
+        <div class="seg seg-content center" style="flex:1">Result · 800px</div>
+        <!-- floating drawer -->
+        <div class="seg-drawer-float" style="width:33.3%">400 · Right drawer · 浮起</div>
+      </div>
+      <div class="anno-row" style="margin-top:5px">
+        <div class="anno"><span class="dot sidebar"></span><span class="lbl">Left sidebar &nbsp;<span class="px">240px</span></span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot content"></span><span class="lbl">Content &nbsp;<span class="px">800px</span></span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot float"></span><span class="lbl">Right drawer &nbsp;<span class="px">400px</span>&nbsp; (overlay)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LARGE — 1440 / 1800
+     ════════════════════════════════════════ -->
+<div class="bp-card">
+  <div class="bp-header">
+    <span class="bp-device-tag">桌機</span>
+    <span class="bp-figma-tag">Figma 製作尺寸：width <span>1440</span></span>
+  </div>
+  <div class="bp-body">
+    <p class="bp-desc">Large devices · laptops / desktops &nbsp;·&nbsp; 1440 – 1800 px</p>
+    <p class="bp-rem">&nbsp;</p>
+
+    <!-- width:1440 -->
+    <div class="layout-row">
+      <div class="layout-label">width : 1440</div>
+      <div class="layout-bar">
+        <div class="seg seg-sidebar" style="width:16.67%">240 · Left menu</div>
+        <div class="seg seg-content left" style="width:55.56%">Result · 800px，置左</div>
+        <div class="seg seg-drawer" style="width:27.78%">400 · Right drawer</div>
+      </div>
+      <div class="anno-row" style="margin-top:5px">
+        <div class="anno"><span class="dot sidebar"></span><span class="lbl">Left sidebar &nbsp;<span class="px">240px</span></span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot content"></span><span class="lbl">Content &nbsp;<span class="px">800px</span>&nbsp; 置左</span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot drawer"></span><span class="lbl">Right drawer &nbsp;<span class="px">400px</span></span></div>
+      </div>
+    </div>
+
+    <!-- width:1800 -->
+    <div class="layout-row" style="margin-top:16px">
+      <div class="layout-label">width : 1800</div>
+      <div class="layout-bar">
+        <div class="seg seg-sidebar" style="width:13.33%">240 · Left menu</div>
+        <div class="seg seg-spacer" style="flex:1"></div>
+        <div class="seg seg-content center" style="width:44.44%">Result · 800px，置中</div>
+        <div class="seg seg-spacer" style="flex:1"></div>
+        <div class="seg seg-drawer" style="width:22.22%">400 · Right drawer</div>
+      </div>
+      <div class="anno-row" style="margin-top:5px">
+        <div class="anno"><span class="dot sidebar"></span><span class="lbl">Left sidebar &nbsp;<span class="px">240px</span></span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot content"></span><span class="lbl">Content &nbsp;<span class="px">800px</span>&nbsp; 置中</span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot drawer"></span><span class="lbl">Right drawer &nbsp;<span class="px">400px</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     XL — 1801–1920
+     ════════════════════════════════════════ -->
+<div class="bp-card">
+  <div class="bp-header">
+    <span class="bp-device-tag">桌機</span>
+    <span class="bp-figma-tag">Figma 製作尺寸：width <span>1920</span></span>
+  </div>
+  <div class="bp-body">
+    <p class="bp-desc">Xtra Large devices · desktops &nbsp;·&nbsp; 1801 – 1920 px</p>
+    <p class="bp-rem">&nbsp;</p>
+
+    <!-- width:1920 -->
+    <div class="layout-row">
+      <div class="layout-label">width : 1920</div>
+      <div class="layout-bar">
+        <div class="seg seg-sidebar" style="width:12.5%">240 · Left menu</div>
+        <div class="seg seg-spacer" style="flex:1"></div>
+        <div class="seg seg-content center" style="width:41.67%">Result · 800px，置中</div>
+        <div class="seg seg-spacer" style="flex:1"></div>
+        <div class="seg seg-drawer" style="width:20.83%">400 · Right drawer</div>
+      </div>
+      <div class="anno-row" style="margin-top:5px">
+        <div class="anno"><span class="dot sidebar"></span><span class="lbl">Left sidebar &nbsp;<span class="px">240px</span></span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot content"></span><span class="lbl">Content &nbsp;<span class="px">800px</span>&nbsp; 置中</span></div>
+        <div class="anno-sep"></div>
+        <div class="anno"><span class="dot drawer"></span><span class="lbl">Right drawer &nbsp;<span class="px">400px</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     Summary table
+     ════════════════════════════════════════ -->
+<table class="range-table">
+  <thead>
+    <tr>
+      <th>Breakpoint</th>
+      <th>Range</th>
+      <th>Figma</th>
+      <th>Left sidebar</th>
+      <th>Content</th>
+      <th>Right drawer</th>
+      <th>Content align</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge badge-md">MD</span></td>
+      <td class="mono">1200 – 1439</td>
+      <td class="note">1200</td>
+      <td class="mono">240px</td>
+      <td class="mono">800px</td>
+      <td class="note">400px &nbsp;<em>(overlay)</em></td>
+      <td class="note">—</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-lg">LG</span></td>
+      <td class="mono">1440 – 1799</td>
+      <td class="note">1440</td>
+      <td class="mono">240px</td>
+      <td class="mono">800px</td>
+      <td class="note">400px</td>
+      <td class="note">置左</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-lg">LG+</span></td>
+      <td class="mono">1800</td>
+      <td class="note">1440</td>
+      <td class="mono">240px</td>
+      <td class="mono">800px</td>
+      <td class="note">400px</td>
+      <td class="note">置中</td>
+    </tr>
+    <tr>
+      <td><span class="badge badge-xl">XL</span></td>
+      <td class="mono">1801 – 1920</td>
+      <td class="note">1920</td>
+      <td class="mono">240px</td>
+      <td class="mono">800px</td>
+      <td class="note">400px</td>
+      <td class="note">置中</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

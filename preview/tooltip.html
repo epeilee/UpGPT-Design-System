@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: var(--bg-canvas); padding: 28px; font-family: var(--font-ui); }
+
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #AAA; font-family: var(--font-number); margin: 0 0 12px;
+  }
+  hr { border: none; border-top: 1px solid #E8E8E8; margin: 8px 0 28px; }
+
+  /* spec table */
+  .spec-table { border-collapse: collapse; width: 100%; margin-bottom: 28px; }
+  .spec-table th {
+    text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: #AAA; font-family: var(--font-number);
+    padding: 6px 12px; border-bottom: 1px solid #E8E8E8;
+  }
+  .spec-table td {
+    font-size: 12px; color: #444; padding: 8px 12px; border-bottom: 1px solid #F0F0F0;
+    font-family: var(--font-number); vertical-align: top;
+  }
+  .spec-table td:first-child { font-weight: 600; color: #222; width: 160px; }
+  .tag {
+    display: inline-block; background: #F4F4F4; border-radius: 3px;
+    padding: 1px 6px; font-size: 11px; font-family: var(--font-number); color: #555;
+    margin-right: 4px;
+  }
+
+  /* ── Tooltip base ── */
+  .tooltip {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(153,153,153,0.5);
+    padding: 4px 8px;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    color: #666;
+    white-space: nowrap;
+    max-width: 360px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .tooltip.top    { bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+  .tooltip.bottom { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+  .tooltip.left   { right: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+  .tooltip.right  { left: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
+
+  /* trigger button */
+  .trigger-btn {
+    height: 36px; padding: 0 20px; border-radius: 4px;
+    background: #14C6DE; border: none; color: #fff;
+    font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 400;
+    cursor: pointer; letter-spacing: 0.5px;
+  }
+
+  /* layout */
+  .row { display: flex; gap: 48px; margin-bottom: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col-label {
+    font-size: 10px; font-weight: 700; color: #AAA; letter-spacing: .8px;
+    text-transform: uppercase; font-family: var(--font-number);
+  }
+
+  /* demo wrapper */
+  .demo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 64px;
+  }
+  /* anchor: tooltip positioned relative to this wrapper around the button */
+  .btn-anchor {
+    position: relative;
+    display: inline-flex;
+  }
+  /* long text demo */
+  .tooltip.long { white-space: normal; width: 220px; }
+</style></head><body>
+
+<!-- SPEC TABLE -->
+<div class="section-label">Anatomy &amp; Specs</div>
+<table class="spec-table">
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Background</td><td><span class="tag">#FFFFFF</span> 白底</td></tr>
+    <tr><td>Border</td><td><span class="tag">1px solid #CCCCCC</span></td></tr>
+    <tr><td>Border radius</td><td><span class="tag">4px</span></td></tr>
+    <tr><td>Shadow</td><td><span class="tag">0 0 8px rgba(153,153,153,0.5)</span></td></tr>
+    <tr><td>Padding</td><td><span class="tag">4px 8px</span></td></tr>
+    <tr><td>Text</td><td>Segoe UI Regular 12px · <span class="tag">#666666</span> · tracking 0.5px</td></tr>
+    <tr><td>Max width</td><td><span class="tag">360px</span></td></tr>
+    <tr><td>Arrow gap</td><td><span class="tag">4px</span> from trigger · no arrow</td></tr>
+    <tr><td>Directions</td><td>Top · Bottom · Left · Right</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<!-- DIRECTION VARIANTS -->
+<div class="section-label">Direction variants</div>
+<div class="row">
+
+  <div class="col">
+    <span class="col-label">Top</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor">
+        <div class="tooltip top">Top tooltip</div>
+        <button class="trigger-btn">Button</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Bottom</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor">
+        <button class="trigger-btn">Button</button>
+        <div class="tooltip bottom">Bottom tooltip</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Left</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor">
+        <div class="tooltip left">Left tooltip</div>
+        <button class="trigger-btn">Button</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Right</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor">
+        <button class="trigger-btn">Button</button>
+        <div class="tooltip right">Right tooltip</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<hr>
+
+<!-- INTERACTIVE DEMO -->
+<div class="section-label">Interactive · hover to show</div>
+<div class="row" style="align-items:center">
+
+  <div class="col">
+    <span class="col-label">Top (hover)</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor" id="demoTop"><button class="trigger-btn">Hover me</button></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Bottom (hover)</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor" id="demoBottom"><button class="trigger-btn">Hover me</button></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Left (hover)</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor" id="demoLeft"><button class="trigger-btn">Hover me</button></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Right (hover)</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor" id="demoRight"><button class="trigger-btn">Hover me</button></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Long text (hover)</span>
+    <div class="demo-wrap">
+      <div class="btn-anchor" id="demoLong"><button class="trigger-btn">Hover me</button></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function makeTooltip(text, dir, extra) {
+    const t = document.createElement('div');
+    t.className = 'tooltip ' + dir + (extra ? ' ' + extra : '');
+    t.textContent = text;
+    return t;
+  }
+
+  const demos = [
+    { id: 'demoTop',    dir: 'top',    text: 'Top tooltip' },
+    { id: 'demoBottom', dir: 'bottom', text: 'Bottom tooltip' },
+    { id: 'demoLeft',   dir: 'left',   text: 'Left tooltip' },
+    { id: 'demoRight',  dir: 'right',  text: 'Right tooltip' },
+    { id: 'demoLong',   dir: 'top',    text: 'This is a longer tooltip that wraps across multiple lines up to 360px maximum width.', extra: 'long' },
+  ];
+
+  demos.forEach(({ id, dir, text, extra }) => {
+    const anchor = document.getElementById(id);
+    const btn    = anchor.querySelector('button');
+    let tip = null;
+
+    btn.addEventListener('mouseenter', () => {
+      tip = makeTooltip(text, dir, extra);
+      anchor.appendChild(tip);
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (tip) { tip.remove(); tip = null; }
+    });
+  });
+</script>
+
+</body></html>

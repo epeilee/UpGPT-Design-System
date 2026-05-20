@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>body{margin:0;background:#fafafa;padding:28px;font-family:var(--font-ui)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;align-items:center}
+  .card{width:140px;height:64px;background:#fff;border-radius:4px;margin:0 auto}
+  .n{font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--fg-1);text-align:center;margin-top:10px}
+  .d{font-family:var(--font-number);font-size:10px;color:var(--fg-3);text-align:center;margin-top:2px}
+  .spec-table{border-collapse:collapse;width:100%;margin-bottom:20px}
+  .spec-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#AAA;font-family:"Roboto",sans-serif;padding:6px 12px;border-bottom:1px solid #E8E8E8}
+  .spec-table td{font-size:12px;color:#444;padding:8px 12px;border-bottom:1px solid #F0F0F0;font-family:"Roboto",sans-serif;vertical-align:top}
+  .spec-table td:first-child{font-weight:600;color:#222;width:160px}
+  .tag{display:inline-block;background:#F4F4F4;border-radius:3px;padding:1px 6px;font-size:11px;font-family:"Roboto",sans-serif;color:#555;margin-right:4px}
+  .spec-hr{border:none;border-top:1px solid #E8E8E8;margin:8px 0 20px}
+</style></head><body>
+
+<table class="spec-table">
+  <thead><tr><th>Token</th><th>Value · 用途</th></tr></thead>
+  <tbody>
+    <tr><td>--shadow-center</td><td><span class="tag">0 0 10px rgba(0,0,0,0.3)</span> · dialog、modal、active menu</td></tr>
+    <tr><td>--shadow-card-hover</td><td><span class="tag">0 2px 8px rgba(0,0,0,0.12)</span> · 卡片 hover</td></tr>
+    <tr><td>--shadow-card-active</td><td><span class="tag">0 1px 2px rgba(0,0,0,0.18)</span> · 卡片 press</td></tr>
+    <tr><td>--shadow-down</td><td><span class="tag">0 4px 10px rgba(0,0,0,0.18)</span> · dropdown、popover 向下</td></tr>
+    <tr><td>--shadow-left</td><td><span class="tag">-4px 0 10px rgba(0,0,0,0.18)</span> · 右側 drawer 滑入</td></tr>
+    <tr><td>--shadow-right</td><td><span class="tag">4px 0 10px rgba(0,0,0,0.18)</span> · 左側 drawer 滑入</td></tr>
+    <tr><td>Dropdown</td><td><span class="tag">0 0 8px rgba(153,153,153,0.5)</span> · tooltip、dropdown list</td></tr>
+    <tr><td>Rule</td><td>靜態卡片 → card-hover；hover → 升一階；不對同元素同時用 border + shadow</td></tr>
+  </tbody>
+</table>
+<hr class="spec-hr">
+
+<div class="grid">
+  <div><div class="card" style="box-shadow:0 0 10px 0 rgba(0,0,0,0.3)"></div><div class="n">Center Shadow</div><div class="d">0 0 10 / .30</div></div>
+  <div><div class="card" style="box-shadow:0 2px 8px 0 rgba(0,0,0,0.12)"></div><div class="n">Card · Hover</div><div class="d">0 2 8 / .12</div></div>
+  <div><div class="card" style="box-shadow:0 1px 2px 0 rgba(0,0,0,0.18)"></div><div class="n">Card · Active</div><div class="d">0 1 2 / .18</div></div>
+  <div><div class="card" style="box-shadow:0 4px 10px 0 rgba(0,0,0,0.18)"></div><div class="n">Down Shadow</div><div class="d">0 4 10 / .18</div></div>
+  <div><div class="card" style="box-shadow:-4px 0 10px 0 rgba(0,0,0,0.18)"></div><div class="n">Left Shadow</div><div class="d">-4 0 10 / .18</div></div>
+  <div><div class="card" style="box-shadow:4px 0 10px 0 rgba(0,0,0,0.18)"></div><div class="n">Right Shadow</div><div class="d">4 0 10 / .18</div></div>
+</div>
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: #F0F0EC; padding: 24px; font-family: var(--font-ui); }
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #AAA; font-family: var(--font-number); margin: 0 0 10px;
+  }
+  .product-label {
+    font-size: 13px; font-weight: 700; color: #333; letter-spacing: .3px;
+    margin: 0 0 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .product-label img { height: 18px; width: auto; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
+  .sw { border-radius: 8px; overflow: hidden; border: 1px solid #DCDCD8; background: #fff; }
+  .chip {
+    height: 88px; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 10px 12px; font-size: 11px; font-weight: 600; font-family: var(--font-number);
+    gap: 4px;
+  }
+  .role {
+    font-size: 10px; font-weight: 700; color: #999; letter-spacing: .5px;
+    text-transform: uppercase; font-family: var(--font-number);
+  }
+  .meta {
+    padding: 8px 12px; font-size: 11px; color: var(--fg-3);
+    display: flex; justify-content: space-between; font-family: var(--font-number);
+    border-top: 1px solid #EFEFEF;
+  }
+  .meta b { color: var(--fg-1); font-weight: 600; font-family: var(--font-ui); }
+  hr { border: none; border-top: 1px solid #DCDCD8; margin: 4px 0 28px; }
+</style></head><body>
+
+<!-- UpAgent -->
+<div class="product-label">
+  <img src="../assets/upagent-logo.png" alt="UpAgent">
+</div>
+<div class="grid">
+  <div class="sw">
+    <div class="chip" style="background:#FAFEFF">
+      <span class="role">Content</span>
+      <span style="color:#555">bg-content</span>
+    </div>
+    <div class="meta"><b>FAFEFF</b><span>--upagent-bg-content</span></div>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:#EFF9FB">
+      <span class="role">Sidebar</span>
+      <span style="color:#555">bg-sidebar</span>
+    </div>
+    <div class="meta"><b>EFF9FB</b><span>--upagent-bg-sidebar</span></div>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:#F2FCFF">
+      <span class="role">Drawer</span>
+      <span style="color:#555">bg-drawer</span>
+    </div>
+    <div class="meta"><b>F2FCFF</b><span>--upagent-bg-drawer</span></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- UpGPT -->
+<div class="product-label">
+  <img src="../assets/upgpt-logo.svg" alt="UpGPT">
+</div>
+<div class="grid">
+  <div class="sw">
+    <div class="chip" style="background:#FCFBF7">
+      <span class="role">Content</span>
+      <span style="color:#555">bg-content</span>
+    </div>
+    <div class="meta"><b>FCFBF7</b><span>--upgpt-bg-content</span></div>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:#F3F3EE">
+      <span class="role">Sidebar</span>
+      <span style="color:#555">bg-sidebar</span>
+    </div>
+    <div class="meta"><b>F3F3EE</b><span>--upgpt-bg-sidebar</span></div>
+  </div>
+  <div class="sw">
+    <div class="chip" style="background:#FFFFFF; border:1px solid #E8E8E8">
+      <span class="role">Drawer</span>
+      <span style="color:#555">bg-drawer</span>
+    </div>
+    <div class="meta"><b>FFFFFF</b><span>--upgpt-bg-drawer</span></div>
+  </div>
+</div>
+
+</body></html>

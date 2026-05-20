@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:28px;background:#fff;font-family:"Segoe UI",system-ui,sans-serif;color:#222}
+  h3{font-family:"Roboto",sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:#888;margin:0 0 22px;text-transform:uppercase}
+
+  .matrix{display:grid;grid-template-columns:120px 70px repeat(4,1fr);row-gap:4px}
+  .hdr{font-size:10px;color:#AAA;letter-spacing:.5px;font-weight:600;font-family:"Roboto",sans-serif;text-transform:uppercase;text-align:center;padding:10px 6px 10px;border-bottom:1px solid #EEE}
+  .rowlbl{font-size:13px;color:#222;font-weight:600;display:flex;align-items:center;padding-right:12px;border-right:1px solid #EEE}
+  .sizelbl{font-size:10px;color:#888;font-family:"Roboto",sans-serif;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;border-right:1px solid #F4F4F4;text-transform:uppercase}
+  .cell{padding:14px 6px;display:flex;gap:10px;align-items:center;justify-content:center;border-right:1px solid #F4F4F4;border-bottom:1px solid #F4F4F4}
+  .cell:nth-child(6n){border-right:none}
+  .empty{border-right:1px solid #F4F4F4;border-bottom:1px solid #F4F4F4;background:repeating-linear-gradient(45deg,#FAFAFA,#FAFAFA 6px,#fff 6px,#fff 12px)}
+  .variant-sep{border-bottom:2px solid #E8E8E8 !important}
+
+  /* ---- Button base ---- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;font-weight:600;letter-spacing:.3px;font-family:"Segoe UI",system-ui,sans-serif;border:1px solid transparent;cursor:pointer;user-select:none;transition:background .12s,border-color .12s,color .12s}
+  .m{height:32px;padding:0 16px;font-size:13px;min-width:80px}
+  .s{height:26px;padding:0 12px;font-size:12px;min-width:68px}
+  .icon-m{width:32px;height:32px;min-width:32px;padding:0;display:inline-grid;place-items:center}
+  .icon-s{width:26px;height:26px;min-width:26px;padding:0;display:inline-grid;place-items:center}
+  .icon-m svg{width:16px;height:16px}
+  .icon-s svg{width:13px;height:13px}
+
+  /* === Primary Blue === */
+  .primary{background:#14C6DE;color:#fff;border-color:#14C6DE}
+  .primary:hover{background:#0FB4CC;border-color:#0FB4CC}
+  .primary:active{background:#0A96AD;border-color:#0A96AD}
+  .primary.disabled,.primary.disabled:hover,.primary.disabled:active{background:#B5ECF4;border-color:#B5ECF4;cursor:not-allowed;color:#fff}
+
+  .outline{background:#fff;color:#14C6DE;border-color:#14C6DE}
+  .outline:hover{background:#E9F9FC;border-color:#0FB4CC;color:#0FB4CC}
+  .outline:active{background:#D4F3F7;border-color:#0A96AD;color:#0A96AD}
+  .outline.disabled,.outline.disabled:hover,.outline.disabled:active{background:#fff;color:#B5ECF4;border-color:#B5ECF4;cursor:not-allowed}
+
+  /* === Error === */
+  .err-primary{background:#ED4242;color:#fff;border-color:#ED4242}
+  .err-primary:hover{background:#D53838;border-color:#D53838}
+  .err-primary:active{background:#B32D2D;border-color:#B32D2D}
+  .err-primary.disabled,.err-primary.disabled:hover,.err-primary.disabled:active{background:#F9B8B8;border-color:#F9B8B8;cursor:not-allowed;color:#fff}
+  .err-outline{background:#fff;color:#ED4242;border-color:#ED4242}
+  .err-outline:hover{background:#FDECEC;border-color:#D53838;color:#D53838}
+  .err-outline:active{background:#FAD9D9;border-color:#B32D2D;color:#B32D2D}
+  .err-outline.disabled,.err-outline.disabled:hover,.err-outline.disabled:active{background:#fff;color:#F9B8B8;border-color:#F9B8B8;cursor:not-allowed}
+
+  /* === Grey Outline only === (Cancel default = Grey-800 #444) */
+  .grey-outline{background:#fff;color:#444444;border-color:#CCCCCC}
+  .grey-outline:hover{background:#F5F5F5;border-color:#999;color:#222}
+  .grey-outline:active{background:#E8E8E8;border-color:#666;color:#111}
+  .grey-outline.disabled,.grey-outline.disabled:hover,.grey-outline.disabled:active{background:#fff;color:#CCC;border-color:#E5E5E5;cursor:not-allowed}
+
+  .hint{margin:14px 0 0 120px;font-size:11px;color:#AAA;font-family:"Roboto",sans-serif;letter-spacing:.3px}
+</style></head><body>
+
+  <h3>Buttons · Variant × Style × Size</h3>
+
+  <div class="matrix">
+    <!-- header row -->
+    <div class="hdr" style="border-right:1px solid #EEE"></div>
+    <div class="hdr" style="border-right:1px solid #EEE"></div>
+    <div class="hdr">Primary</div>
+    <div class="hdr">Outline</div>
+    <div class="hdr">Icon</div>
+    <div class="hdr">Icon · Outline</div>
+
+    <!-- ============ Primary · Blue ============ -->
+    <!-- Size M -->
+    <div class="rowlbl" style="grid-row:span 2">Primary · Blue</div>
+    <div class="sizelbl">M · 32</div>
+    <div class="cell"><button class="btn primary m">Activate</button><button class="btn primary m disabled" disabled>Activate</button></div>
+    <div class="cell"><button class="btn outline m">Activate</button><button class="btn outline m disabled" disabled>Activate</button></div>
+    <div class="cell">
+      <button class="btn primary icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+      <button class="btn primary icon-m disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+    </div>
+    <div class="cell">
+      <button class="btn outline icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+      <button class="btn outline icon-m disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+    </div>
+    <!-- Size S -->
+    <div class="sizelbl variant-sep">S · 26</div>
+    <div class="cell variant-sep"><button class="btn primary s">Activate</button><button class="btn primary s disabled" disabled>Activate</button></div>
+    <div class="cell variant-sep"><button class="btn outline s">Activate</button><button class="btn outline s disabled" disabled>Activate</button></div>
+    <div class="cell variant-sep">
+      <button class="btn primary icon-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+      <button class="btn primary icon-s disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+    </div>
+    <div class="cell variant-sep">
+      <button class="btn outline icon-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+      <button class="btn outline icon-s disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+    </div>
+
+    <!-- ============ Error ============ -->
+    <div class="rowlbl" style="grid-row:span 2">Error</div>
+    <div class="sizelbl">M · 32</div>
+    <div class="cell"><button class="btn err-primary m">Delete</button><button class="btn err-primary m disabled" disabled>Delete</button></div>
+    <div class="cell"><button class="btn err-outline m">Delete</button><button class="btn err-outline m disabled" disabled>Delete</button></div>
+    <div class="cell">
+      <button class="btn err-primary icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+      <button class="btn err-primary icon-m disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+    </div>
+    <div class="cell">
+      <button class="btn err-outline icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+      <button class="btn err-outline icon-m disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+    </div>
+    <div class="sizelbl variant-sep">S · 26</div>
+    <div class="cell variant-sep"><button class="btn err-primary s">Delete</button><button class="btn err-primary s disabled" disabled>Delete</button></div>
+    <div class="cell variant-sep"><button class="btn err-outline s">Delete</button><button class="btn err-outline s disabled" disabled>Delete</button></div>
+    <div class="cell variant-sep">
+      <button class="btn err-primary icon-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+      <button class="btn err-primary icon-s disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+    </div>
+    <div class="cell variant-sep">
+      <button class="btn err-outline icon-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+      <button class="btn err-outline icon-s disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m2 0v14a1 1 0 01-1 1H7a1 1 0 01-1-1V6"/></svg></button>
+    </div>
+
+    <!-- ============ Grey (Outline only) ============ -->
+    <div class="rowlbl" style="grid-row:span 2">Grey</div>
+    <div class="sizelbl">M · 32</div>
+    <div class="empty"></div>
+    <div class="cell"><button class="btn grey-outline m">Cancel</button><button class="btn grey-outline m disabled" disabled>Cancel</button></div>
+    <div class="empty"></div>
+    <div class="cell">
+      <button class="btn grey-outline icon-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+      <button class="btn grey-outline icon-m disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+    </div>
+    <div class="sizelbl">S · 26</div>
+    <div class="empty"></div>
+    <div class="cell"><button class="btn grey-outline s">Cancel</button><button class="btn grey-outline s disabled" disabled>Cancel</button></div>
+    <div class="empty"></div>
+    <div class="cell">
+      <button class="btn grey-outline icon-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+      <button class="btn grey-outline icon-s disabled" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+    </div>
+  </div>
+
+  <div class="hint">Hover / press the first button in each cell to preview interactive states &nbsp;·&nbsp; the second is disabled.</div>
+
+</body></html>

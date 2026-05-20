@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: var(--bg-canvas); padding: 28px; font-family: var(--font-ui); }
+
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #AAA; font-family: var(--font-number); margin: 0 0 12px;
+  }
+  hr { border: none; border-top: 1px solid #E8E8E8; margin: 8px 0 28px; }
+
+  /* spec table */
+  .spec-table { border-collapse: collapse; width: 100%; margin-bottom: 28px; }
+  .spec-table th {
+    text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: #AAA; font-family: var(--font-number);
+    padding: 6px 12px; border-bottom: 1px solid #E8E8E8;
+  }
+  .spec-table td {
+    font-size: 12px; color: #444; padding: 8px 12px; border-bottom: 1px solid #F0F0F0;
+    font-family: var(--font-number); vertical-align: top;
+  }
+  .spec-table td:first-child { font-weight: 600; color: #222; width: 160px; }
+  .tag {
+    display: inline-block; background: #F4F4F4; border-radius: 3px;
+    padding: 1px 6px; font-size: 11px; font-family: var(--font-number); color: #555;
+    margin-right: 4px;
+  }
+
+  /* ── Dropdown Item ── */
+  .dd-item {
+    display: flex; align-items: center; gap: 4px;
+    padding: 0 8px 0 16px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .dd-item.size-m { height: 40px; }
+  .dd-item.size-s { height: 32px; }
+  .dd-item:hover  { background: #F4F4F4; }
+  .dd-item:active { background: #E8E8E8; }
+  .dd-item:active .dd-text { color: #444; }
+
+  .dd-item.hover  { background: #F4F4F4; }
+  .dd-item.active { background: #E8E8E8; }
+  .dd-item.active .dd-text { color: #444; }
+  .dd-item.disabled .dd-text,
+  .dd-item.disabled .dd-subtext { color: #CCC; }
+
+  .dd-icon {
+    width: 20px; height: 20px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #444;
+  }
+  .dd-icon svg { display: block; }
+  .dd-item.disabled .dd-icon svg { opacity: .35; }
+
+  .dd-check {
+    width: 20px; height: 20px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .dd-checkbox {
+    width: 16px; height: 16px; flex-shrink: 0;
+    border: 1.5px solid #999; border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 4px;
+  }
+  .dd-checkbox.checked       { background: #14C6DE; border-color: #14C6DE; }
+  .dd-checkbox.indeterminate { background: #14C6DE; border-color: #14C6DE; }
+
+  .dd-text-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .dd-text {
+    font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5;
+    letter-spacing: 0.5px; color: #666;
+  }
+  .dd-subtext {
+    font-family: "Segoe UI", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.5;
+    letter-spacing: 0.5px; color: #999;
+  }
+  .dd-arrow { margin-left: auto; color: #CCC; font-size: 10px; }
+
+  /* ── Dropdown List container ── */
+  .dd-list {
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(153,153,153,0.5);
+    overflow: hidden;
+    display: inline-flex;
+    flex-direction: column;
+    padding: 4px 0;
+  }
+  .dd-list-footer {
+    padding: 8px 12px;
+    border-top: 1px solid #E8E8E8;
+    display: flex; justify-content: flex-end;
+    background: #fff;
+  }
+  .dd-list-add {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border-top: 1px solid #E8E8E8;
+    font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 400;
+    color: #14C6DE; cursor: pointer; background: #fff;
+  }
+  .btn-apply {
+    height: 32px; padding: 0 16px; border-radius: 4px;
+    background: #14C6DE; border: none; color: #fff;
+    font-family: "Segoe UI", sans-serif; font-size: 13px;
+    font-weight: 400; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+
+  /* layout */
+  .row { display: flex; gap: 24px; margin-bottom: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  .col-label {
+    font-size: 10px; font-weight: 700; color: #AAA; letter-spacing: .8px;
+    text-transform: uppercase; font-family: var(--font-number);
+  }
+
+  /* icon placeholder */
+  .ico { display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0; }
+</style></head><body>
+
+<!-- SPEC TABLE -->
+<div class="section-label">Anatomy &amp; Specs</div>
+<table class="spec-table">
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Item size M</td><td>height <span class="tag">40px</span> · padding <span class="tag">7px 8px 7px 16px</span></td></tr>
+    <tr><td>Item size S</td><td>height <span class="tag">32px</span></td></tr>
+    <tr><td>Text</td><td>Segoe UI Regular 14px · <span class="tag">#666666</span> · tracking 0.5px</td></tr>
+    <tr><td>Icon</td><td>20px · color <span class="tag">#444444</span></td></tr>
+    <tr><td>Subtext (two-line)</td><td>Segoe UI Regular 12px · <span class="tag">#999999</span></td></tr>
+    <tr><td>State — Hover</td><td>bg <span class="tag">#F4F4F4</span></td></tr>
+    <tr><td>State — Active</td><td>bg <span class="tag">#E8E8E8</span> · text <span class="tag">#444444</span></td></tr>
+    <tr><td>State — Disabled</td><td>text <span class="tag">#CCCCCC</span></td></tr>
+    <tr><td>Divider</td><td>No dividers between items</td></tr>
+    <tr><td>List container</td><td>radius <span class="tag">5px</span> · shadow <span class="tag">0 2px 10px rgba(153,153,153,0.5)</span> · padding <span class="tag">4px 0</span></td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<!-- ITEM STATES -->
+<div class="section-label">Item states — Size M · with icon</div>
+<div class="row">
+  <div class="col">
+    <span class="col-label">Default</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <span class="col-label">Hover</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m hover">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <span class="col-label">Active</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m active">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <span class="col-label">Disabled</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m disabled">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE COMPARISON -->
+<div class="section-label">Item sizes</div>
+<div class="row">
+  <div class="col">
+    <span class="col-label">Size M — 40px</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+      <div class="dd-item size-m">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <span class="col-label">Size S — 32px</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-s">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+      <div class="dd-item size-s">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ITEM TYPES -->
+<div class="section-label">Item types</div>
+<div class="row">
+
+  <div class="col">
+    <span class="col-label">Icon + Text</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Knowledge</span>
+      </div>
+      <div class="dd-item size-m">
+        <span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:4px">Department</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Text only</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m"><span class="dd-text">Option A</span></div>
+      <div class="dd-item size-m"><span class="dd-text">Option B</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Check on right · click to toggle</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m checkable" style="cursor:pointer">
+        <span class="dd-text" style="flex:1">Selection 01</span>
+        <span class="dd-check" style="visibility:hidden"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5l4 4L13 1" stroke="#14C6DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="dd-item size-m checkable checked" style="cursor:pointer">
+        <span class="dd-text" style="flex:1">Selection 02</span>
+        <span class="dd-check"><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5l4 4L13 1" stroke="#14C6DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Arrow right (sub-menu)</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="flex:1;margin-left:4px">Knowledge</span><span class="dd-arrow"><svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1l4 4-4 4" stroke="#CCC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="flex:1;margin-left:4px">Department</span><span class="dd-arrow"><svg width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M1 1l4 4-4 4" stroke="#CCC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Two-line</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m" style="height:46px;padding:4px 8px 4px 16px">
+        <div class="dd-text-wrap"><span class="dd-text">Document name.doc</span><span class="dd-subtext">Knowledge base</span></div>
+      </div>
+      <div class="dd-item size-m" style="height:46px;padding:4px 8px 4px 16px">
+        <div class="dd-text-wrap"><span class="dd-text">Report 2024.pdf</span><span class="dd-subtext">Knowledge base</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- LIST VARIANTS -->
+<div class="section-label">Dropdown List variants</div>
+<div class="row">
+
+  <div class="col">
+    <span class="col-label">Simple list</span>
+    <div class="dd-list" style="width:215px">
+      <div class="dd-item size-m active"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="margin-left:4px">Knowledge</span></div>
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="margin-left:4px">Knowledge</span></div>
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="margin-left:4px">Knowledge</span></div>
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="margin-left:4px">Knowledge</span></div>
+      <div class="dd-item size-m"><span class="dd-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3" stroke="#444" stroke-width="1.4"/><path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#444" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="dd-text" style="margin-left:4px">Knowledge</span></div>
+    </div>
+  </div>
+
+  <!-- Multi-select interactive -->
+  <div class="col">
+    <span class="col-label">Multi-select · Checkbox + Apply</span>
+    <div class="dd-list cb-group" id="cbGroup1" style="width:240px">
+      <div class="dd-item size-s cb-item" data-checked="true"><span class="dd-checkbox checked"><svg class="cb-icon-check" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 01</span></div>
+      <div class="dd-item size-s cb-item" data-checked="true"><span class="dd-checkbox checked"><svg class="cb-icon-check" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 02</span></div>
+      <div class="dd-item size-s cb-item" data-checked="false"><span class="dd-checkbox"></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 03</span></div>
+      <div class="dd-item size-s cb-item" data-checked="false"><span class="dd-checkbox"></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 04</span></div>
+      <div class="dd-item size-s cb-item" data-checked="false"><span class="dd-checkbox"></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 05</span></div>
+      <div class="dd-list-footer">
+        <button class="btn-apply"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 4L11 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-select with Select All -->
+  <div class="col">
+    <span class="col-label">Multi-select · Checkbox + Select All</span>
+    <div class="dd-list cb-group" id="cbGroup2" style="width:240px">
+      <!-- Select all row -->
+      <div class="dd-item size-s cb-select-all" style="border-bottom:1px solid #E8E8E8">
+        <span class="dd-checkbox cb-all-box indeterminate"><svg class="cb-icon-indeterminate" width="10" height="2" viewBox="0 0 10 2" fill="none"><path d="M1 1h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span class="dd-text" style="margin-left:6px;font-weight:600;color:#444">Select all</span>
+      </div>
+      <div class="dd-item size-s cb-item" data-checked="true"><span class="dd-checkbox checked"><svg class="cb-icon-check" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 01</span></div>
+      <div class="dd-item size-s cb-item" data-checked="true"><span class="dd-checkbox checked"><svg class="cb-icon-check" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 02</span></div>
+      <div class="dd-item size-s cb-item" data-checked="false"><span class="dd-checkbox"></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 03</span></div>
+      <div class="dd-item size-s cb-item" data-checked="false"><span class="dd-checkbox"></span><span class="dd-icon" style="margin:0 2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 04</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <span class="col-label">Multi-select · Check + Add item</span>
+    <div class="dd-list" style="width:240px">
+      <div class="dd-item size-s active"><span class="dd-icon" style="margin-right:2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text" style="flex:1">Selection 01</span><span class="dd-check"><svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5l3 3.5L11 1" stroke="#14C6DE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="dd-item size-s"><span class="dd-icon" style="margin-right:2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 02</span></div>
+      <div class="dd-item size-s"><span class="dd-icon" style="margin-right:2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 03</span></div>
+      <div class="dd-item size-s"><span class="dd-icon" style="margin-right:2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 04</span></div>
+      <div class="dd-item size-s"><span class="dd-icon" style="margin-right:2px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#C593EF"/><text x="8" y="12" text-anchor="middle" font-size="10" fill="white" font-family="Segoe UI" font-weight="700">D</text></svg></span><span class="dd-text">Selection 05</span></div>
+      <div class="dd-list-add">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="#14C6DE" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Add item
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ── Check on right toggle ──
+  document.querySelectorAll('.dd-item.checkable').forEach(item => {
+    item.addEventListener('click', () => {
+      const isChecked = item.classList.toggle('checked');
+      const check = item.querySelector('.dd-check');
+      if (check) check.style.visibility = isChecked ? 'visible' : 'hidden';
+    });
+  });
+  document.querySelectorAll('.dd-item.checkable').forEach(item => {
+    const check = item.querySelector('.dd-check');
+    if (check) check.style.visibility = item.classList.contains('checked') ? 'visible' : 'hidden';
+  });
+
+  // ── Checkbox group helper ──
+  const CHECK_SVG = `<svg class="cb-icon-check" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const DASH_SVG  = `<svg class="cb-icon-indeterminate" width="10" height="2" viewBox="0 0 10 2" fill="none"><path d="M1 1h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+  function setCbState(box, state) {
+    // state: 'checked' | 'indeterminate' | 'unchecked'
+    box.className = 'dd-checkbox' + (state !== 'unchecked' ? ' ' + state : '');
+    box.innerHTML = state === 'checked' ? CHECK_SVG : state === 'indeterminate' ? DASH_SVG : '';
+  }
+
+  function updateSelectAll(group) {
+    const allBox  = group.querySelector('.cb-all-box');
+    if (!allBox) return;
+    const items   = [...group.querySelectorAll('.cb-item')];
+    const checked = items.filter(i => i.dataset.checked === 'true').length;
+    if (checked === 0)            setCbState(allBox, 'unchecked');
+    else if (checked === items.length) setCbState(allBox, 'checked');
+    else                          setCbState(allBox, 'indeterminate');
+  }
+
+  function initCbGroup(group) {
+    // item clicks
+    group.querySelectorAll('.cb-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const next = item.dataset.checked !== 'true';
+        item.dataset.checked = next ? 'true' : 'false';
+        setCbState(item.querySelector('.dd-checkbox'), next ? 'checked' : 'unchecked');
+        updateSelectAll(group);
+      });
+    });
+    // select-all click
+    const allRow = group.querySelector('.cb-select-all');
+    if (allRow) {
+      allRow.addEventListener('click', () => {
+        const allBox = group.querySelector('.cb-all-box');
+        const items  = [...group.querySelectorAll('.cb-item')];
+        const allChecked = items.every(i => i.dataset.checked === 'true');
+        const newState = !allChecked;
+        items.forEach(item => {
+          item.dataset.checked = newState ? 'true' : 'false';
+          setCbState(item.querySelector('.dd-checkbox'), newState ? 'checked' : 'unchecked');
+        });
+        setCbState(allBox, newState ? 'checked' : 'unchecked');
+      });
+    }
+    updateSelectAll(group);
+  }
+
+  document.querySelectorAll('.cb-group').forEach(initCbGroup);
+</script>
+</body></html>

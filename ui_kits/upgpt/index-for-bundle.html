@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>UpGPT — UI Kit</title>
+
+  <!-- Resource dependency: logo SVG referenced in Sidebar.jsx -->
+  <meta name="ext-resource-dependency" content="../../assets/upgpt-logo.svg" data-resource-id="upgptLogo" />
+
+  <!-- Google Fonts: Material Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"/>
+
+  <style>
+/* ========================================================================
+   UpGPT Design System — Colors & Typography
+   ------------------------------------------------------------------------
+   Extracted from the UpDay UI Guide (primary system) + UpGPT product pages.
+   Primary brand is Cyan-Blue (#14C6DE). Supporting scales for Grey, Green,
+   Yellow, Red, Purple, and a deeper "Portal Blue" accent.
+   ======================================================================== */
+
+/* ---------- Webfonts (Segoe UI — provided locally) ---------- */
+@font-face {
+  font-family: "Segoe UI";
+  src: url("../../fonts/SegoeUI-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Segoe UI";
+  src: url("../../fonts/SegoeUI-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* System fallback stack supplies Regular/Semibold on macOS/Windows.
+   If missing weights are needed in production, supply additional TTFs. */
+
+/* ---------- Google Font imports (Noto Sans TC for mixed-script; Roboto for data/forms) ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700&display=swap");
+
+:root {
+  /* ============================================================
+     COLOR — PRIMARY BRAND
+     ============================================================ */
+  --blue-100: #E9F3F8;
+  --blue-200: #D6F7FF;
+  --blue-300: #96F1FD;
+  --blue-400: #32DBF7;
+  --blue-500: #14C6DE;   /* Primary brand blue */
+  --blue-600: #07B2D3;
+  --blue-700: #1095AF;
+  --blue-800: #096E82;
+  --blue-900: #044958;
+
+  --primary:        var(--blue-500);
+  --primary-hover:  var(--blue-600);
+  --primary-active: var(--blue-700);
+  --primary-tint:   var(--blue-100);   /* hover bg tint */
+  --primary-weak:   var(--blue-200);   /* selected state bg */
+  --primary-strong: var(--blue-900);
+
+  /* Protal Blue — secondary info/link blue */
+  --portal-100: #DFEAF3;
+  --portal-200: #C3DBF0;
+  --portal-300: #9ACFFF;
+  --portal-400: #0EACF6;
+  --portal-500: #04608B;   /* link default */
+  --portal-600: #023D5A;
+
+  /* ============================================================
+     COLOR — NEUTRAL (Grey)
+     ============================================================ */
+  --grey-0:   #FFFFFF;
+  --grey-100: #F4F4F4;
+  --grey-200: #E8E8E8;
+  --grey-300: #CCCCCC;
+  --grey-400: #999999;
+  --grey-500: #888888;
+  --grey-600: #666666;
+  --grey-700: #555555;
+  --grey-800: #444444;
+  --grey-900: #222222;
+  --white:    var(--grey-0);
+
+  /* ============================================================
+     COLOR — SEMANTIC SCALES
+     ============================================================ */
+  --green-100: #87FFA5;
+  --green-200: #57FD81;
+  --green-300: #3DE868;
+  --green-400: #34C759;  /* success */
+  --green-500: #30A44D;
+  --green-600: #127E2D;
+
+  --yellow-100: #FFDF5C;
+  --yellow-200: #D6B700;
+  --yellow-300: #AA9100;  /* warning */
+  --yellow-400: #806D00;
+  --yellow-500: #594B00;
+  --yellow-600: #342B00;
+
+  --red-100: #FCEDED;
+  --red-200: #F6C2C2;
+  --red-300: #F08B8B;
+  --red-400: #ED4242;    /* danger */
+  --red-500: #C32929;
+  --red-600: #771818;
+
+  --purple-100: #F5EEFC;
+  --purple-200: #DEC5F6;
+  --purple-300: #C593EF;
+  --purple-400: #AF5BE6;
+  --purple-500: #8933BB;
+  --purple-600: #5B1F7D;
+
+  /* ============================================================
+     COLOR — SURFACE & TEXT (Semantic)
+     ============================================================ */
+  --bg-canvas:    #FCFBF7;   /* app cream background (UpGPT pages) */
+  --bg-app:       #FFFFFF;
+  --bg-surface:   #FFFFFF;
+  --bg-muted:     var(--grey-100);
+  --bg-subtle:    var(--grey-70);
+  --bg-sidebar:   #F3F3EE;   /* warm off-white sidebar */
+  --bg-hover:     rgba(20, 198, 222, 0.08);
+  --bg-selected:  var(--blue-200);
+
+  --fg-1:         #000000;   /* primary text */
+  --fg-2:         var(--grey-800);   /* body */
+  --fg-3:         var(--grey-600);   /* secondary / labels */
+  --fg-4:         var(--grey-500);   /* muted / placeholder */
+  --fg-disabled:  var(--grey-300);
+  --fg-inverse:   #FFFFFF;
+
+  --border-default: var(--grey-300);  /* strong / buttons */
+  --border-subtle:  var(--grey-200);  /* cards, dividers */
+  --border-muted:   var(--grey-100);
+  --border-focus:   var(--primary);
+
+  /* Status semantic aliases */
+  --success: var(--green-400);
+  --warning: var(--yellow-300);
+  --danger:  var(--red-400);
+  --info:    var(--portal-400);
+
+  /* ============================================================
+     RADII (UpDay scale)
+     ============================================================ */
+  --radius-none:  0px;
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-lg:    16px;
+  --radius-xl:    32px;
+  --radius-2xl:   48px;
+  --radius-round: 999px;   /* pill / circle */
+  --radius-pill:  var(--radius-round);
+  --radius-circle: var(--radius-round);
+
+  /* ============================================================
+     SPACING (UpDay scale: 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9)
+     ============================================================ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 36px;
+  --space-6: 40px;
+  --space-7: 48px;
+  --space-8: 56px;
+  --space-9: 64px;
+
+  /* ============================================================
+     SHADOWS — the UpDay Shadow system
+     ============================================================ */
+  --shadow-center:      0 0 10px 0 rgba(0, 0, 0, 0.3);
+  --shadow-card-hover:  0 2px 8px 0 rgba(0, 0, 0, 0.12);
+  --shadow-card-active: 0 1px 2px 0 rgba(0, 0, 0, 0.18);
+  --shadow-down:        0 4px 10px 0 rgba(0, 0, 0, 0.18);
+  --shadow-up:          0 -4px 10px 0 rgba(0, 0, 0, 0.18);
+  --shadow-left:        -4px 0 10px 0 rgba(0, 0, 0, 0.18);
+  --shadow-right:        4px 0 10px 0 rgba(0, 0, 0, 0.18);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+  /* ============================================================
+     TYPOGRAPHY — FAMILIES
+     ------------------------------------------------------------
+     EN : Segoe UI        (all Latin text — UI, headings, body)
+     TC : Noto Sans TC    (Traditional Chinese — mixed inline)
+     Data / Forms : Roboto (tabular numerals, form values)
+     Code : monospace fallback
+
+     Primary stack is a single family that covers EN+TC via fallback —
+     Segoe UI renders Latin; Noto Sans TC picks up any CJK codepoints.
+     ============================================================ */
+  --font-ui:      "Segoe UI", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Segoe UI", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:    "Segoe UI", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tc:      "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-number:  "Roboto", "Segoe UI", system-ui, sans-serif;
+
+  /* ============================================================
+     TYPOGRAPHY — SCALE (UpDay guide)
+     All levels: line-height 160%, tracking 0.5px, weight 700 unless noted.
+     ============================================================ */
+  --fs-h1: 36px;   /* H1 · 700 · 160% · 0.5px */
+  --fs-h2: 28px;   /* H2 · 700 · 160% · 0.5px */
+  --fs-h3: 20px;   /* H3 · 700 · 160% · 0.5px */
+  --fs-h4: 18px;   /* H4 · 700 · 160% · 0.5px */
+  --fs-h5: 16px;   /* H5 · 700 · 160% · 0.5px */
+  --fs-p1: 14px;   /* Content — 14 / 600 or 400 / 160% */
+  --fs-p2: 12px;   /* Assistive Text — 12 / 600 or 400 / 150% */
+  --fs-p3: 11px;   /* Caption — 11 / 400 / 150% */
+
+  --lh-tight:  1.2;
+  --lh-normal: 1.6;   /* 160% — system default per UpDay */
+  --lh-relaxed: 1.7;
+
+  --tracking-ui: 0.5px;
+}
+
+/* =========================================================================
+   BASE ELEMENTS — map semantic HTML to the type scale
+   ========================================================================= */
+html { font-family: var(--font-ui); color: var(--fg-1); }
+body { margin: 0; background: var(--bg-canvas); color: var(--fg-2); font-family: var(--font-body); font-size: var(--fs-p2); line-height: var(--lh-normal); }
+
+h1, .h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h1); line-height: 1.2; letter-spacing: var(--tracking-ui); color: var(--fg-1); margin: 0 0 var(--space-4); }
+h2, .h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); color: var(--fg-1); margin: 0 0 var(--space-3); }
+h3, .h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h3); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); color: var(--fg-1); margin: 0 0 var(--space-3); }
+h4, .h4 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h4); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); color: var(--fg-1); margin: 0 0 var(--space-2); }
+h5, .h5 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h5); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); color: var(--fg-1); margin: 0 0 var(--space-2); }
+
+p,  .p2 { font-size: var(--fs-p2); line-height: var(--lh-normal); color: var(--fg-2); letter-spacing: var(--tracking-ui); margin: 0 0 var(--space-3); }
+.p1     { font-size: var(--fs-p1); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); font-weight: 600; color: var(--fg-1); }
+.p3, small { font-size: var(--fs-p3); line-height: var(--lh-normal); letter-spacing: var(--tracking-ui); color: var(--fg-3); }
+
+.assistive            { font-size: 12px; font-weight: 400; color: var(--fg-3); letter-spacing: var(--tracking-ui); }
+.assistive-important  { font-size: 12px; font-weight: 600; color: var(--fg-2); letter-spacing: var(--tracking-ui); }
+
+a             { color: var(--portal-500); text-decoration: none; transition: color .15s ease; }
+a:hover       { color: var(--portal-400); text-decoration: underline; }
+a:active      { color: var(--portal-600); }
+a.danger      { color: var(--red-400); }
+a.danger:hover{ color: var(--red-300); }
+
+code, pre { font-family: var(--font-mono); font-size: 13px; }
+code { background: var(--grey-100); padding: 1px 6px; border-radius: var(--radius-sm); }
+
+::selection { background: var(--primary-weak); color: var(--fg-1); }
+
+    html,body,#root{height:100%;margin:0;overflow:hidden;background:#FCFBF7}
+    *{box-sizing:border-box;font-family:"Segoe UI","Noto Sans TC",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+    button,input,textarea{font-family:inherit}
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-thumb{background:#CCC;border-radius:4px}
+  </style>
+
+  <!-- Thumbnail for bundler splash -->
+  <template id="__bundler_thumbnail" data-bg-color="#FCFBF7">
+    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sidebar -->
+      <rect x="0" y="0" width="80" height="260" fill="#F3F3EE"/>
+      <!-- Logo area -->
+      <rect x="10" y="14" width="60" height="10" rx="3" fill="#14C6DE" opacity=".7"/>
+      <!-- Thread items -->
+      <rect x="10" y="40" width="60" height="7" rx="3" fill="#D6F7FF"/>
+      <rect x="10" y="53" width="55" height="6" rx="3" fill="#E8E8E8"/>
+      <rect x="10" y="65" width="50" height="6" rx="3" fill="#E8E8E8"/>
+      <rect x="10" y="77" width="52" height="6" rx="3" fill="#E8E8E8"/>
+      <!-- Main canvas -->
+      <rect x="80" y="0" width="320" height="260" fill="#FCFBF7"/>
+      <!-- Topbar -->
+      <rect x="80" y="0" width="320" height="28" fill="#FFFFFF"/>
+      <rect x="92" y="10" width="120" height="7" rx="3" fill="#E8E8E8"/>
+      <!-- Answer block -->
+      <rect x="110" y="50" width="220" height="14" rx="3" fill="#222" opacity=".15"/>
+      <rect x="110" y="72" width="200" height="6" rx="2" fill="#444" opacity=".1"/>
+      <rect x="110" y="82" width="180" height="6" rx="2" fill="#444" opacity=".1"/>
+      <rect x="110" y="92" width="195" height="6" rx="2" fill="#444" opacity=".1"/>
+      <!-- References bar -->
+      <rect x="110" y="110" width="220" height="22" rx="5" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1"/>
+      <circle cx="125" cy="121" r="6" fill="#14C6DE"/>
+      <rect x="136" y="117" width="60" height="6" rx="2" fill="#E8E8E8"/>
+      <rect x="202" y="117" width="50" height="6" rx="2" fill="#E8E8E8"/>
+      <!-- Composer -->
+      <rect x="110" y="200" width="220" height="40" rx="8" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1"/>
+      <rect x="120" y="213" width="120" height="7" rx="3" fill="#E8E8E8"/>
+      <circle cx="315" cy="221" r="9" fill="#14C6DE"/>
+    </svg>
+  </template>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel">// Sidebar.jsx — UpGPT left navigation (240px)
+const Sidebar = ({ threads, activeId, onNew, onSelect }) => (
+  <aside style={sbStyles.root}>
+    <div style={sbStyles.header}>
+      <span className="material-icons-outlined" style={{color:'#888',fontSize:28,cursor:'pointer'}}>menu</span>
+      <img src={window.__resources && window.__resources.upgptLogo || "../../assets/upgpt-logo.svg"} alt="UpGPT" style={{height:22}}/>
+    </div>
+    <div style={sbStyles.body}>
+      <button onClick={onNew} style={sbStyles.newBtn}>
+        <span className="material-icons-outlined" style={{fontSize:20,color:'#14C6DE'}}>add</span>
+        New Thread
+      </button>
+      <div style={sbStyles.listHeader}>
+        <span className="material-icons-outlined" style={{fontSize:18,color:'#555'}}>menu_book</span>
+        <span>Library</span>
+      </div>
+      <div style={sbStyles.list}>
+        {threads.map(t => (
+          <div key={t.id} onClick={() => onSelect(t.id)}
+            style={{...sbStyles.thread, ...(t.id===activeId ? sbStyles.threadActive : {})}}>
+            <span style={sbStyles.threadDot(t.id===activeId)}></span>
+            <span style={sbStyles.threadTitle}>{t.title}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div style={sbStyles.profile}>
+      <div style={sbStyles.avatar}>JL</div>
+      <div>
+        <div style={{fontSize:13,fontWeight:600,color:'#222',letterSpacing:'.5px'}}>Jane Lin</div>
+        <div style={{fontSize:11,color:'#666',letterSpacing:'.5px'}}>jane@upgpt.co</div>
+      </div>
+    </div>
+  </aside>
+);
+
+const sbStyles = {
+  root:{width:240,height:'100vh',background:'#F3F3EE',display:'flex',flexDirection:'column',borderRight:'1px solid #E8E8E8',flexShrink:0},
+  header:{height:60,display:'flex',alignItems:'center',gap:16,padding:'0 12px',flexShrink:0},
+  body:{flex:1,padding:'24px 16px',display:'flex',flexDirection:'column',gap:24,overflow:'hidden'},
+  newBtn:{height:40,border:'1px solid #14C6DE',background:'#fff',color:'#14C6DE',borderRadius:4,fontWeight:700,fontSize:16,letterSpacing:'.5px',display:'flex',alignItems:'center',gap:8,justifyContent:'center',cursor:'pointer',padding:'8px 16px'},
+  listHeader:{display:'flex',alignItems:'center',gap:6,fontSize:14,fontWeight:600,color:'#555',padding:'0 8px',letterSpacing:'.5px'},
+  list:{display:'flex',flexDirection:'column',gap:2,overflowY:'auto',flex:1},
+  thread:{padding:'8px 12px',borderRadius:4,display:'flex',alignItems:'center',gap:8,cursor:'pointer',minHeight:36},
+  threadActive:{background:'#D6F7FF'},
+  threadTitle:{fontSize:14,color:'#222',letterSpacing:'.5px',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',flex:1},
+  threadDot:(a)=>({width:6,height:6,borderRadius:'50%',background:a?'#14C6DE':'transparent',flexShrink:0}),
+  profile:{height:60,padding:'0 16px',display:'flex',alignItems:'center',gap:10,borderTop:'1px solid #E8E8E8',flexShrink:0},
+  avatar:{width:32,height:32,borderRadius:'50%',background:'#14C6DE',color:'#fff',display:'grid',placeItems:'center',fontSize:12,fontWeight:700}
+};
+
+window.Sidebar = Sidebar;
+</script>
+  <script type="text/babel">// Composer.jsx — UpGPT composer card
+const Composer = ({ big, onSend }) => {
+  const [v, setV] = React.useState('');
+  const [agent, setAgent] = React.useState('RFP Agent');
+  const [kb, setKb] = React.useState('Company Info');
+  const submit = () => { if(v.trim()){ onSend(v.trim()); setV(''); } };
+  return (
+    <div style={{...cmpStyles.card, padding: big?20:16}}>
+      <textarea
+        value={v}
+        onChange={e=>setV(e.target.value)}
+        onKeyDown={e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); submit(); } }}
+        placeholder="Ask UpGPT anything..."
+        style={{...cmpStyles.ta, minHeight: big?72:40}}/>
+      <div style={cmpStyles.bar}>
+        <div style={cmpStyles.pickers}>
+          <Picker icon="auto_awesome" label={agent} options={['RFP Agent','JIRA Agent','GPT 4o','GPT 4o mini']} onChange={setAgent}/>
+          <Picker icon="menu_book" label={kb} options={['Company Info','Dynamics 365','Mobile','Policy']} onChange={setKb}/>
+        </div>
+        <div style={{display:'flex',gap:6,alignItems:'center'}}>
+          <button style={cmpStyles.iconBtn} title="Attach"><span className="material-icons-outlined" style={{fontSize:20,color:'#666'}}>attach_file</span></button>
+          <button onClick={submit} style={cmpStyles.send} title="Send">
+            <span className="material-icons-outlined" style={{fontSize:20,color:'#fff'}}>arrow_upward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Picker = ({icon,label,options,onChange}) => {
+  const [open,setOpen] = React.useState(false);
+  return (
+    <div style={{position:'relative'}}>
+      <button onClick={()=>setOpen(o=>!o)} style={cmpStyles.pickerBtn}>
+        <span className="material-icons-outlined" style={{fontSize:16,color:'#14C6DE'}}>{icon}</span>
+        <span>{label}</span>
+        <span className="material-icons-outlined" style={{fontSize:14,color:'#666'}}>expand_more</span>
+      </button>
+      {open && (
+        <div style={cmpStyles.dropdown}>
+          {options.map(o=>(
+            <div key={o} onClick={()=>{onChange(o);setOpen(false);}} style={cmpStyles.dropdownItem}>
+              <span style={cmpStyles.dropdownDot}>{o[0]}</span>{o}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const cmpStyles = {
+  card:{background:'#fff',border:'1px solid #E8E8E8',borderRadius:12,boxShadow:'0 2px 8px 0 rgba(0,0,0,0.06)'},
+  ta:{width:'100%',border:'none',outline:'none',resize:'none',fontSize:16,color:'#222',background:'transparent',letterSpacing:'.5px',lineHeight:1.6},
+  bar:{display:'flex',justifyContent:'space-between',alignItems:'center',marginTop:10},
+  pickers:{display:'flex',gap:8},
+  pickerBtn:{height:32,padding:'0 10px',borderRadius:36,background:'#F4F4F4',border:'1px solid #E8E8E8',display:'flex',alignItems:'center',gap:6,fontSize:14,color:'#444',cursor:'pointer',letterSpacing:'.5px'},
+  dropdown:{position:'absolute',top:36,left:0,minWidth:215,background:'#fff',border:'1px solid #E8E8E8',borderRadius:8,boxShadow:'0 4px 10px 0 rgba(0,0,0,0.18)',zIndex:10,padding:4},
+  dropdownItem:{display:'flex',alignItems:'center',gap:8,padding:'8px 10px',borderRadius:4,cursor:'pointer',fontSize:14,color:'#222',letterSpacing:'.3px'},
+  dropdownDot:{width:24,height:24,borderRadius:'50%',background:'#E9F3F8',color:'#14C6DE',display:'grid',placeItems:'center',fontWeight:700,fontSize:12},
+  iconBtn:{width:32,height:32,borderRadius:'50%',border:'none',background:'transparent',display:'grid',placeItems:'center',cursor:'pointer'},
+  send:{width:36,height:36,borderRadius:'50%',border:'none',background:'#14C6DE',display:'grid',placeItems:'center',cursor:'pointer'}
+};
+
+window.Composer = Composer;
+</script>
+  <script type="text/babel">// Answer.jsx — UpGPT answer block with references + images
+const Answer = ({ q, onOpenDrawer }) => (
+  <div style={ansStyles.wrap}>
+    <div style={ansStyles.q}>{q}</div>
+
+    <div style={ansStyles.refs} onClick={onOpenDrawer}>
+      <span style={ansStyles.refsLabel}>
+        <span className="material-icons-outlined" style={{fontSize:18,color:'#555'}}>format_quote</span>
+        References
+      </span>
+      {[1,2,3,4].map(i=>(
+        <div key={i} style={ansStyles.refChip}>
+          <span style={ansStyles.refNum}>{i}</span>
+          <span style={ansStyles.refTitle}>apple.com · iPhone 16 specs</span>
+        </div>
+      ))}
+      <span style={ansStyles.more}>+3</span>
+    </div>
+
+    <h4 style={{fontSize:18,fontWeight:700,color:'#000',margin:'16px 0 8px',letterSpacing:'.5px'}}>Answer</h4>
+    <p style={ansStyles.p}>
+      The iPhone 16 lineup includes four models — iPhone 16, iPhone 16 Plus, iPhone 16 Pro and iPhone 16 Pro Max.
+      All four models ship with Apple Intelligence enabled and a new Camera Control button on the right side.
+    </p>
+    <p style={ansStyles.p}>
+      <b>Pricing (USD):</b>
+    </p>
+    <ul style={ansStyles.ul}>
+      <li>iPhone 16 — from $799</li>
+      <li>iPhone 16 Plus — from $899</li>
+      <li>iPhone 16 Pro — from $999</li>
+      <li>iPhone 16 Pro Max — from $1,199</li>
+    </ul>
+
+    <div style={ansStyles.imgsHeader}>
+      <span>Related Images</span>
+      <span style={{fontSize:12,color:'#04608B',cursor:'pointer'}}>Search images by image →</span>
+    </div>
+    <div style={ansStyles.imgs}>
+      {imgs.map((src,i)=>(<div key={i} style={{...ansStyles.img, background:src}}></div>))}
+    </div>
+
+    <div style={ansStyles.actions}>
+      <Act icon="thumb_up_off_alt"/>
+      <Act icon="thumb_down_off_alt"/>
+      <Act icon="content_copy"/>
+      <Act icon="share"/>
+      <Act icon="refresh"/>
+    </div>
+  </div>
+);
+
+const Act = ({icon})=>(
+  <button style={{width:32,height:32,borderRadius:4,border:'none',background:'transparent',display:'grid',placeItems:'center',cursor:'pointer',color:'#666'}}>
+    <span className="material-icons-outlined" style={{fontSize:18}}>{icon}</span>
+  </button>
+);
+
+const imgs = [
+  'linear-gradient(135deg,#E9F3F8,#14C6DE)',
+  'linear-gradient(135deg,#F4F4F4,#888)',
+  'linear-gradient(135deg,#FFF7DF,#D6B700)',
+  'linear-gradient(135deg,#DEC5F6,#8933BB)',
+  'linear-gradient(135deg,#D6F7FF,#04608B)'
+];
+
+const ansStyles = {
+  wrap:{maxWidth:800,margin:'0 auto',padding:'32px 24px'},
+  q:{fontSize:28,fontWeight:700,color:'#000',letterSpacing:'.5px',lineHeight:1.3,marginBottom:20},
+  refs:{display:'flex',gap:8,alignItems:'center',padding:'12px',background:'#fff',border:'1px solid #E8E8E8',borderRadius:8,cursor:'pointer',flexWrap:'wrap'},
+  refsLabel:{display:'flex',alignItems:'center',gap:4,fontSize:13,fontWeight:600,color:'#222',marginRight:8,letterSpacing:'.5px'},
+  refChip:{display:'flex',alignItems:'center',gap:6,padding:'4px 8px',background:'#F4F4F4',borderRadius:36,fontSize:12,color:'#444',letterSpacing:'.5px'},
+  refNum:{width:18,height:18,borderRadius:'50%',background:'#14C6DE',color:'#fff',fontSize:10,fontWeight:700,display:'grid',placeItems:'center',fontFamily:'Roboto'},
+  refTitle:{maxWidth:140,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'},
+  more:{fontSize:12,fontWeight:600,color:'#04608B',letterSpacing:'.5px'},
+  p:{fontSize:16,color:'#222',lineHeight:1.6,letterSpacing:'.5px',margin:'0 0 12px'},
+  ul:{margin:'0 0 16px',paddingLeft:24,fontSize:14,color:'#222',lineHeight:1.7,letterSpacing:'.3px'},
+  imgsHeader:{display:'flex',justifyContent:'space-between',alignItems:'center',margin:'20px 0 10px',fontSize:14,fontWeight:600,color:'#222',letterSpacing:'.5px'},
+  imgs:{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:8},
+  img:{aspectRatio:'1/1',borderRadius:6,border:'1px solid #E8E8E8'},
+  actions:{display:'flex',gap:4,marginTop:20,paddingTop:16,borderTop:'1px solid #E8E8E8'}
+};
+
+window.Answer = Answer;
+</script>
+  <script type="text/babel">// ReferencesDrawer.jsx — right 400px slide-in drawer
+const ReferencesDrawer = ({ open, onClose }) => {
+  const [tab,setTab] = React.useState('refs');
+  if(!open) return null;
+  return (
+    <div style={drwStyles.root}>
+      <div style={drwStyles.header}>
+        <span className="material-icons-outlined" style={{fontSize:20,color:'#555',cursor:'pointer'}} onClick={onClose}>chevron_right</span>
+        <span style={drwStyles.title}>7 references</span>
+        <span className="material-icons-outlined" style={{fontSize:20,color:'#555',cursor:'pointer',marginLeft:'auto'}} onClick={onClose}>close</span>
+      </div>
+      <div style={drwStyles.tabs}>
+        {[['refs','References'],['imgs','Images'],['related','Related']].map(([k,label])=>(
+          <div key={k} onClick={()=>setTab(k)}
+            style={{...drwStyles.tab, ...(tab===k?drwStyles.tabActive:{})}}>{label}</div>
+        ))}
+      </div>
+      <div style={drwStyles.body}>
+        {tab==='refs' && refList.map((r,i)=>(
+          <div key={i} style={drwStyles.ref}>
+            <div style={drwStyles.refNum}>{i+1}</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={drwStyles.refTitle}>{r.title}</div>
+              <div style={drwStyles.refMeta}>{r.source} · {r.date}</div>
+            </div>
+          </div>
+        ))}
+        {tab==='imgs' && (
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}>
+            {['#14C6DE','#888','#D6B700','#8933BB','#04608B','#ED4242'].map((c,i)=>(
+              <div key={i} style={{aspectRatio:'1/1',background:`linear-gradient(135deg, #fff, ${c})`,borderRadius:6,border:'1px solid #E8E8E8'}}></div>
+            ))}
+          </div>
+        )}
+        {tab==='related' && (
+          <div style={{display:'flex',flexDirection:'column',gap:8}}>
+            {['How to compare iPhone 16 vs 15 Pro','Apple Intelligence release notes','Camera Control button — first impressions'].map((t,i)=>(
+              <div key={i} style={drwStyles.related}>{t}</div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const refList = [
+  {title:'iPhone 16 — Full Specifications', source:'apple.com', date:'Sep 2024'},
+  {title:'iPhone 16 Plus Review', source:'theverge.com', date:'Sep 2024'},
+  {title:'Apple Intelligence — What\'s supported', source:'support.apple.com', date:'Oct 2024'},
+  {title:'Camera Control: How it works', source:'wired.com', date:'Sep 2024'},
+  {title:'iPhone 16 Pro pricing worldwide', source:'macrumors.com', date:'Sep 2024'},
+  {title:'A18 chip deep-dive', source:'anandtech.com', date:'Sep 2024'},
+  {title:'Trade-in values Q4', source:'apple.com', date:'Oct 2024'},
+];
+
+const drwStyles = {
+  root:{position:'absolute',top:0,right:0,width:400,height:'100%',background:'#fff',borderLeft:'1px solid #E8E8E8',boxShadow:'-4px 0 10px 0 rgba(0,0,0,0.08)',display:'flex',flexDirection:'column',zIndex:5},
+  header:{height:56,display:'flex',alignItems:'center',gap:8,padding:'0 16px',borderBottom:'1px solid #E8E8E8',flexShrink:0},
+  title:{fontSize:14,fontWeight:600,color:'#222',letterSpacing:'.5px'},
+  tabs:{display:'flex',borderBottom:'1px solid #E8E8E8',flexShrink:0},
+  tab:{flex:1,padding:'10px 12px',fontSize:13,fontWeight:500,color:'#666',textAlign:'center',cursor:'pointer',letterSpacing:'.5px',borderBottom:'2px solid transparent'},
+  tabActive:{color:'#14C6DE',borderBottomColor:'#14C6DE',fontWeight:600},
+  body:{flex:1,overflowY:'auto',padding:16,display:'flex',flexDirection:'column',gap:8},
+  ref:{display:'flex',gap:10,padding:10,border:'1px solid #E8E8E8',borderRadius:6,cursor:'pointer',background:'#fff'},
+  refNum:{width:22,height:22,borderRadius:'50%',background:'#14C6DE',color:'#fff',fontSize:11,fontWeight:700,display:'grid',placeItems:'center',fontFamily:'Roboto',flexShrink:0},
+  refTitle:{fontSize:13,fontWeight:600,color:'#222',letterSpacing:'.5px',lineHeight:1.4,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'},
+  refMeta:{fontSize:11,color:'#666',letterSpacing:'.5px',marginTop:2},
+  related:{padding:10,background:'#F4F4F4',borderRadius:6,fontSize:13,color:'#222',letterSpacing:'.3px',cursor:'pointer'}
+};
+
+window.ReferencesDrawer = ReferencesDrawer;
+</script>
+  <script type="text/babel">// TopBar.jsx — thread title header
+const TopBar = ({ title, onOpenDrawer }) => (
+  <div style={tbStyles.root}>
+    <div style={tbStyles.crumb}>
+      <span className="material-icons-outlined" style={{fontSize:18,color:'#888'}}>menu_book</span>
+      <span style={{color:'#666',fontSize:13,letterSpacing:'.5px'}}>Library</span>
+      <span className="material-icons-outlined" style={{fontSize:16,color:'#999'}}>chevron_right</span>
+      <span style={{color:'#222',fontSize:14,fontWeight:600,letterSpacing:'.5px'}}>{title}</span>
+    </div>
+    <div style={{display:'flex',gap:4}}>
+      <button style={tbStyles.ibtn} onClick={onOpenDrawer} title="References"><span className="material-icons-outlined" style={{fontSize:20,color:'#555'}}>format_quote</span></button>
+      <button style={tbStyles.ibtn} title="Share"><span className="material-icons-outlined" style={{fontSize:20,color:'#555'}}>share</span></button>
+      <button style={tbStyles.ibtn} title="More"><span className="material-icons-outlined" style={{fontSize:20,color:'#555'}}>more_horiz</span></button>
+    </div>
+  </div>
+);
+
+const tbStyles = {
+  root:{height:56,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 20px',borderBottom:'1px solid #E8E8E8',background:'#FCFBF7',flexShrink:0},
+  crumb:{display:'flex',alignItems:'center',gap:8,minWidth:0},
+  ibtn:{width:32,height:32,border:'none',background:'transparent',borderRadius:4,display:'grid',placeItems:'center',cursor:'pointer'}
+};
+
+window.TopBar = TopBar;
+</script>
+  <script type="text/babel">// app.jsx — UpGPT clickable prototype
+const { useState } = React;
+
+const seedThreads = [
+  { id:'t1', title:'iPhone 16 的規格及售價' },
+  { id:'t2', title:'iPhone 16 的新功能有哪些' },
+  { id:'t3', title:'Third thread title more content' },
+  { id:'t4', title:'Fourth thread title more content' },
+  { id:'t5', title:'Fifth thread title more content' }
+];
+
+const App = () => {
+  const [threads, setThreads] = useState(seedThreads);
+  const [activeId, setActiveId] = useState(null); // null = landing
+  const [drawer, setDrawer] = useState(false);
+
+  const active = threads.find(t => t.id === activeId);
+
+  const handleSend = (text) => {
+    const id = 't' + Date.now();
+    setThreads([{ id, title: text.slice(0,40) }, ...threads]);
+    setActiveId(id);
+  };
+
+  return (
+    <div style={{display:'flex',height:'100vh',background:'#FCFBF7',overflow:'hidden'}}>
+      <Sidebar
+        threads={threads}
+        activeId={activeId}
+        onNew={()=>setActiveId(null)}
+        onSelect={setActiveId}
+      />
+      <main style={{flex:1,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden'}}>
+        {activeId === null ? (
+          <Landing onSend={handleSend}/>
+        ) : (
+          <Thread thread={active} onOpenDrawer={()=>setDrawer(true)} onSend={handleSend}/>
+        )}
+        <ReferencesDrawer open={drawer} onClose={()=>setDrawer(false)}/>
+      </main>
+    </div>
+  );
+};
+
+const Landing = ({ onSend }) => (
+  <div style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',padding:'0 24px'}}>
+    <div style={{width:'100%',maxWidth:800}}>
+      <h1 style={{textAlign:'center',fontSize:28,fontWeight:700,color:'#04608B',letterSpacing:'.5px',marginBottom:24}}>What can I help you with?</h1>
+      <Composer big onSend={onSend}/>
+      <div style={{display:'flex',gap:10,marginTop:20,justifyContent:'center',flexWrap:'wrap'}}>
+        {['Project SOP','How many days of annual leave do I have left?','How to request sick leave?'].map(s=>(
+          <div key={s} style={{padding:'8px 14px',background:'#fff',border:'1px solid #E8E8E8',borderRadius:36,fontSize:13,color:'#444',cursor:'pointer',letterSpacing:'.3px'}}>{s}</div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const Thread = ({ thread, onOpenDrawer, onSend }) => (
+  <>
+    <TopBar title={thread.title} onOpenDrawer={onOpenDrawer}/>
+    <div style={{flex:1,overflowY:'auto'}}>
+      <Answer q={thread.title} onOpenDrawer={onOpenDrawer}/>
+    </div>
+    <div style={{padding:'0 24px 20px',maxWidth:800,width:'100%',margin:'0 auto',boxSizing:'border-box'}}>
+      <Composer onSend={onSend}/>
+    </div>
+  </>
+);
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

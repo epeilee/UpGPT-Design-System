@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:28px;background:#fff;font-family:"Segoe UI",system-ui,sans-serif;color:#222;font-size:12px}
+
+  h3{font-family:"Roboto",sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:#888;margin:0 0 20px;text-transform:uppercase}
+
+  /* ── Matrix ── */
+  .matrix{border-collapse:collapse;width:100%;table-layout:fixed}
+  .matrix th,.matrix td{padding:10px 8px;vertical-align:middle;border:1px solid #F0F0F0;font-size:11px}
+  .matrix thead th{background:#14C6DE;color:#fff;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:10px;font-family:"Roboto",sans-serif;text-align:center;border-color:#0FB4CC;padding:8px 6px}
+  .matrix thead th.group-gap{background:#096E82;color:#fff;border-color:#044958}
+  .matrix .state-lbl{font-weight:700;color:#444;font-size:10px;letter-spacing:.5px;text-transform:uppercase;font-family:"Roboto",sans-serif;background:#FAFAFA;border-right:2px solid #E8E8E8;width:68px;text-align:right;padding-right:10px}
+  .matrix .cell{text-align:center;background:#fff}
+  .matrix .cell.alt{background:#FAFAFA}
+  .matrix .sep{height:0;padding:0;border-top:2px solid #E0E0E0}
+
+  /* ── Shared input base ── */
+  .inp{
+    height:32px;padding:0 10px;
+    border:1px solid #CCC;border-radius:4px;
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:12px;color:#222;background:#fff;
+    outline:none;width:100%;box-sizing:border-box;
+    letter-spacing:.3px;transition:border-color .12s,background .12s
+  }
+  .inp::placeholder{color:#AAA}
+  .inp:hover{border-color:#888}
+  .inp.is-focus{border-color:#14C6DE;background:#FAFFFF;box-shadow:0 0 0 2px rgba(20,198,222,.12)}
+  .inp.is-error{border-color:#ED4242}
+  .inp.is-error.is-focus{border-color:#ED4242;box-shadow:0 0 0 2px rgba(237,66,66,.12)}
+  .inp.is-disabled{background:#F4F4F4;color:#CCC;border-color:#E8E8E8;cursor:not-allowed}
+  .inp.is-readonly{background:#F9F9F9;color:#555;border-color:#E0E0E0}
+
+  /* ── Textarea ── */
+  .ta{height:64px;padding:6px 10px;resize:none;width:100%;box-sizing:border-box;
+    border:1px solid #CCC;border-radius:4px;font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:12px;color:#222;background:#fff;outline:none;letter-spacing:.3px}
+  .ta::placeholder{color:#AAA}
+  .ta.is-focus{border-color:#14C6DE;background:#FAFFFF;box-shadow:0 0 0 2px rgba(20,198,222,.12)}
+  .ta.is-error{border-color:#ED4242}
+  .ta.is-disabled{background:#F4F4F4;color:#CCC;border-color:#E8E8E8;cursor:not-allowed}
+
+  /* ── Select ── */
+  .sel{
+    height:32px;padding:0 28px 0 10px;
+    border:1px solid #CCC;border-radius:4px;
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:12px;color:#222;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E") no-repeat right 10px center;
+    appearance:none;outline:none;width:100%;box-sizing:border-box;cursor:pointer;letter-spacing:.3px
+  }
+  .sel.is-focus{border-color:#14C6DE;box-shadow:0 0 0 2px rgba(20,198,222,.12)}
+  .sel.is-error{border-color:#ED4242}
+  .sel.is-disabled{background-color:#F4F4F4;color:#CCC;border-color:#E8E8E8;cursor:not-allowed}
+
+  /* ── Input with adornment ── */
+  .inp-wrap{position:relative;width:100%}
+  .inp-wrap .inp{padding-left:28px}
+  .inp-wrap .inp.trail{padding-right:28px}
+  .inp-wrap .lead-ico,.inp-wrap .trail-ico{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;display:flex;align-items:center;justify-content:center;
+    color:#AAA;pointer-events:none
+  }
+  .inp-wrap .lead-ico{left:8px}
+  .inp-wrap .trail-ico{right:8px}
+  .inp-wrap .trail-ico.err{color:#ED4242}
+  .inp-wrap .trail-ico.ok{color:#34C759}
+
+  /* ── Prefix/suffix tag ── */
+  .inp-group{display:flex;width:100%;border-radius:4px;overflow:hidden;border:1px solid #CCC;box-sizing:border-box}
+  .inp-group.is-focus{border-color:#14C6DE;box-shadow:0 0 0 2px rgba(20,198,222,.12)}
+  .inp-group.is-error{border-color:#ED4242}
+  .inp-group.is-disabled{border-color:#E8E8E8;background:#F4F4F4}
+  .inp-group .affix{
+    display:flex;align-items:center;padding:0 8px;background:#F4F4F4;
+    font-size:11px;color:#666;font-family:"Roboto",sans-serif;white-space:nowrap;
+    border-right:1px solid #E0E0E0
+  }
+  .inp-group .affix.suf{border-right:none;border-left:1px solid #E0E0E0}
+  .inp-group .affix.dis{color:#CCC}
+  .inp-group .bare{flex:1;border:none;height:30px;padding:0 8px;font-size:12px;font-family:"Segoe UI",system-ui,sans-serif;outline:none;background:transparent;min-width:0;color:#222}
+  .inp-group .bare::placeholder{color:#AAA}
+  .inp-group .bare.dis{color:#CCC;cursor:not-allowed}
+
+  /* ── Checkbox ── */
+  .cb-wrap{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .cb{width:16px;height:16px;border:1.5px solid #CCC;border-radius:3px;background:#fff;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:.12s}
+  .cb.checked{background:#14C6DE;border-color:#14C6DE}
+  .cb.checked svg{display:block}
+  .cb svg{display:none;width:10px;height:10px}
+  .cb.is-focus{box-shadow:0 0 0 2px rgba(20,198,222,.2);border-color:#14C6DE}
+  .cb.is-error{border-color:#ED4242}
+  .cb.is-error.checked{background:#ED4242;border-color:#ED4242}
+  .cb.is-disabled{background:#F4F4F4;border-color:#E8E8E8;cursor:not-allowed}
+  .cb.is-disabled.checked{background:#B5ECF4;border-color:#B5ECF4}
+  .cb-lbl{font-size:12px;color:#444;letter-spacing:.3px}
+  .cb-lbl.dis{color:#CCC}
+  .cb.indeterminate{background:#14C6DE;border-color:#14C6DE}
+  .cb.indeterminate svg{display:block}
+
+  /* ── Radio ── */
+  .rb{width:16px;height:16px;border:1.5px solid #CCC;border-radius:50%;background:#fff;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:.12s}
+  .rb.checked{border-color:#14C6DE}
+  .rb.checked::after{content:'';width:8px;height:8px;border-radius:50%;background:#14C6DE;display:block}
+  .rb.is-focus{box-shadow:0 0 0 2px rgba(20,198,222,.2);border-color:#14C6DE}
+  .rb.is-error{border-color:#ED4242}
+  .rb.is-error.checked{border-color:#ED4242}
+  .rb.is-error.checked::after{background:#ED4242}
+  .rb.is-disabled{background:#F4F4F4;border-color:#E8E8E8;cursor:not-allowed}
+  .rb.is-disabled.checked{border-color:#B5ECF4}
+  .rb.is-disabled.checked::after{background:#B5ECF4}
+
+  /* ── Toggle ── */
+  .tog{width:36px;height:20px;border-radius:999px;background:#CCC;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s}
+  .tog::after{content:'';width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .tog.on{background:#14C6DE}
+  .tog.on::after{transform:translateX(16px)}
+  .tog.is-focus{box-shadow:0 0 0 2px rgba(20,198,222,.25)}
+  .tog.is-error{background:#ED4242}
+  .tog.is-error.on{background:#ED4242}
+  .tog.is-disabled{opacity:.45;cursor:not-allowed}
+
+  /* ── Helper text ── */
+  .help{font-size:10px;color:#888;margin-top:3px;letter-spacing:.3px;font-family:"Roboto",sans-serif}
+  .help.err{color:#ED4242}
+  .help.ok{color:#34C759}
+
+  /* ── Section heading row ── */
+  .sec-row td{padding:4px 8px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#AAA;font-family:"Roboto",sans-serif;background:#F9F9F9;border-top:2px solid #E8E8E8;border-bottom:1px solid #E8E8E8}
+  .sec-row td:first-child{color:#14C6DE}
+</style>
+</head><body>
+
+<h3>Inputs · State × Variant</h3>
+
+<table class="matrix">
+  <colgroup>
+    <col style="width:68px">
+    <col style="width:110px"><!-- Text -->
+    <col style="width:110px"><!-- Password -->
+    <col style="width:110px"><!-- Search -->
+    <col style="width:100px"><!-- Number -->
+    <col style="width:110px"><!-- Textarea -->
+    <col style="width:110px"><!-- Select -->
+    <col style="width:120px"><!-- Prefix/Suffix -->
+    <col style="width:80px"> <!-- Checkbox -->
+    <col style="width:80px"> <!-- Radio -->
+    <col style="width:80px"> <!-- Toggle -->
+  </colgroup>
+  <thead>
+    <tr>
+      <th style="background:#444;border-color:#333"></th>
+      <th>Text</th>
+      <th>Password</th>
+      <th>Search</th>
+      <th>Number</th>
+      <th>Textarea</th>
+      <th>Select</th>
+      <th>Prefix / Suffix</th>
+      <th>Checkbox</th>
+      <th>Radio</th>
+      <th>Toggle</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- DEFAULT -->
+    <tr>
+      <td class="state-lbl">Default</td>
+      <!-- Text -->
+      <td class="cell">
+        <input class="inp" placeholder="Enter text">
+        <div class="help">Helper text</div>
+      </td>
+      <!-- Password -->
+      <td class="cell">
+        <div class="inp-wrap">
+          <input class="inp trail" type="password" value="secret123">
+          <span class="trail-ico">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="14" height="14"><ellipse cx="8" cy="8" rx="6" ry="4"/><circle cx="8" cy="8" r="1.5" fill="#AAA" stroke="none"/></svg>
+          </span>
+        </div>
+      </td>
+      <!-- Search -->
+      <td class="cell">
+        <div class="inp-wrap">
+          <span class="lead-ico">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>
+          </span>
+          <input class="inp" placeholder="Search…">
+        </div>
+      </td>
+      <!-- Number -->
+      <td class="cell">
+        <input class="inp" type="number" value="42" style="text-align:right">
+      </td>
+      <!-- Textarea -->
+      <td class="cell">
+        <textarea class="ta" placeholder="Enter description…"></textarea>
+      </td>
+      <!-- Select -->
+      <td class="cell">
+        <select class="sel"><option>Option A</option><option>Option B</option><option>Option C</option></select>
+      </td>
+      <!-- Prefix/Suffix -->
+      <td class="cell">
+        <div class="inp-group">
+          <span class="affix">https://</span>
+          <input class="bare" placeholder="domain.com">
+        </div>
+      </td>
+      <!-- Checkbox -->
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="cb"></span><span class="cb-lbl">Unchecked</span></label>
+          <label class="cb-wrap"><span class="cb checked"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1.5 5l2.5 2.5 4.5-4"/></svg></span><span class="cb-lbl">Checked</span></label>
+          <label class="cb-wrap"><span class="cb indeterminate"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2"><path d="M2 5h6"/></svg></span><span class="cb-lbl">Mixed</span></label>
+        </div>
+      </td>
+      <!-- Radio -->
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="rb"></span><span class="cb-lbl">Unset</span></label>
+          <label class="cb-wrap"><span class="rb checked"></span><span class="cb-lbl">Selected</span></label>
+        </div>
+      </td>
+      <!-- Toggle -->
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="tog"></div>
+          <div class="tog on"></div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- FOCUS -->
+    <tr>
+      <td class="state-lbl">Focus</td>
+      <td class="cell alt">
+        <input class="inp is-focus" value="Typing…">
+        <div class="help">Helper text</div>
+      </td>
+      <td class="cell alt">
+        <div class="inp-wrap">
+          <input class="inp trail is-focus" type="password" value="secret123">
+          <span class="trail-ico">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#14C6DE" stroke-width="1.5" width="14" height="14"><ellipse cx="8" cy="8" rx="6" ry="4"/><circle cx="8" cy="8" r="1.5" fill="#14C6DE" stroke="none"/></svg>
+          </span>
+        </div>
+      </td>
+      <td class="cell alt">
+        <div class="inp-wrap">
+          <span class="lead-ico" style="color:#14C6DE">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#14C6DE" stroke-width="1.5" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>
+          </span>
+          <input class="inp is-focus" value="query">
+        </div>
+      </td>
+      <td class="cell alt">
+        <input class="inp is-focus" type="number" value="99" style="text-align:right">
+      </td>
+      <td class="cell alt">
+        <textarea class="ta is-focus">Writing a description here…</textarea>
+      </td>
+      <td class="cell alt">
+        <select class="sel is-focus"><option>Option B</option><option>Option A</option><option>Option C</option></select>
+      </td>
+      <td class="cell alt">
+        <div class="inp-group is-focus">
+          <span class="affix">https://</span>
+          <input class="bare" value="upgpt.io">
+        </div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="cb is-focus"></span><span class="cb-lbl">Unchecked</span></label>
+          <label class="cb-wrap"><span class="cb checked is-focus"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1.5 5l2.5 2.5 4.5-4"/></svg></span><span class="cb-lbl">Checked</span></label>
+        </div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="rb is-focus"></span><span class="cb-lbl">Unset</span></label>
+          <label class="cb-wrap"><span class="rb checked is-focus"></span><span class="cb-lbl">Selected</span></label>
+        </div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="tog is-focus"></div>
+          <div class="tog on is-focus"></div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- WITH ICON ADORNMENTS -->
+    <tr>
+      <td class="state-lbl">Adornment</td>
+      <td class="cell">
+        <div class="inp-wrap">
+          <span class="lead-ico">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="13" height="13"><path d="M8 2a3 3 0 100 6 3 3 0 000-6zM3 13c0-2.8 2.2-4 5-4s5 1.2 5 4"/></svg>
+          </span>
+          <input class="inp" value="John Doe">
+        </div>
+      </td>
+      <td class="cell">
+        <div class="inp-wrap">
+          <span class="lead-ico">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="13" height="13"><path d="M2 4h12v8a1 1 0 01-1 1H3a1 1 0 01-1-1V4z"/><path d="M2 4l6 5 6-5"/></svg>
+          </span>
+          <input class="inp trail" placeholder="you@example.com">
+          <span class="trail-ico ok">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#34C759" stroke-width="1.8" width="13" height="13"><circle cx="8" cy="8" r="6"/><path d="M5 8l2.5 2.5 3.5-3.5"/></svg>
+          </span>
+        </div>
+      </td>
+      <td class="cell">
+        <div class="inp-group">
+          <span class="affix">$</span>
+          <input class="bare" value="1,200.00" style="text-align:right">
+          <span class="affix suf">USD</span>
+        </div>
+      </td>
+      <td class="cell">
+        <div class="inp-group">
+          <input class="bare" placeholder="0" style="text-align:right">
+          <span class="affix suf">px</span>
+        </div>
+      </td>
+      <td class="cell">
+        <textarea class="ta" placeholder="Notes…" style="height:64px"></textarea>
+        <div class="help" style="text-align:right">0 / 200</div>
+      </td>
+      <td class="cell">
+        <div class="inp-group">
+          <span class="affix">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#888" stroke-width="1.5" width="12" height="12"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5 8h6M8 5v6"/></svg>
+          </span>
+          <select class="sel" style="border:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E\");box-shadow:none;flex:1;height:30px;padding-left:6px;border-radius:0"><option>Category A</option><option>Category B</option></select>
+        </div>
+      </td>
+      <td class="cell">
+        <input class="inp" type="date" value="2026-04-23">
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="cb"></span><span class="cb-lbl">Option 1</span></label>
+          <label class="cb-wrap"><span class="cb checked"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1.5 5l2.5 2.5 4.5-4"/></svg></span><span class="cb-lbl">Option 2</span></label>
+          <label class="cb-wrap"><span class="cb"></span><span class="cb-lbl">Option 3</span></label>
+        </div>
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="rb"></span><span class="cb-lbl">Option A</span></label>
+          <label class="cb-wrap"><span class="rb checked"></span><span class="cb-lbl">Option B</span></label>
+          <label class="cb-wrap"><span class="rb"></span><span class="cb-lbl">Option C</span></label>
+        </div>
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+          <label class="cb-wrap"><div class="tog on"></div><span class="cb-lbl">On</span></label>
+          <label class="cb-wrap"><div class="tog"></div><span class="cb-lbl">Off</span></label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ERROR -->
+    <tr>
+      <td class="state-lbl">Error</td>
+      <td class="cell alt">
+        <input class="inp is-error" value="bad input">
+        <div class="help err">This field is required</div>
+      </td>
+      <td class="cell alt">
+        <div class="inp-wrap">
+          <input class="inp trail is-error" type="password" value="weak">
+          <span class="trail-ico err">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#ED4242" stroke-width="1.5" width="13" height="13"><circle cx="8" cy="8" r="6"/><path d="M8 5v3M8 11v.5"/></svg>
+          </span>
+        </div>
+        <div class="help err">Too short</div>
+      </td>
+      <td class="cell alt">
+        <div class="inp-wrap">
+          <span class="lead-ico" style="color:#ED4242">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#ED4242" stroke-width="1.5" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>
+          </span>
+          <input class="inp is-error" value="???">
+        </div>
+        <div class="help err">No results</div>
+      </td>
+      <td class="cell alt">
+        <input class="inp is-error" type="number" value="-5" style="text-align:right">
+        <div class="help err">Must be ≥ 0</div>
+      </td>
+      <td class="cell alt">
+        <textarea class="ta is-error" value="">Over limit content here…</textarea>
+        <div class="help err">Exceeds 200 characters</div>
+      </td>
+      <td class="cell alt">
+        <select class="sel is-error"><option value="">— Select —</option><option>Option A</option></select>
+        <div class="help err">Selection required</div>
+      </td>
+      <td class="cell alt">
+        <div class="inp-group is-error">
+          <span class="affix">https://</span>
+          <input class="bare" value="not a url">
+        </div>
+        <div class="help err">Invalid URL</div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="cb is-error"></span><span class="cb-lbl" style="color:#ED4242">Required</span></label>
+          <label class="cb-wrap"><span class="cb is-error checked"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1.5 5l2.5 2.5 4.5-4"/></svg></span><span class="cb-lbl">Checked</span></label>
+        </div>
+        <div class="help err">Must accept</div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="rb is-error"></span><span class="cb-lbl" style="color:#ED4242">Option A</span></label>
+          <label class="cb-wrap"><span class="rb is-error"></span><span class="cb-lbl" style="color:#ED4242">Option B</span></label>
+        </div>
+        <div class="help err">Select one</div>
+      </td>
+      <td class="cell alt">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="tog is-error"></div>
+          <div class="help err">Required on</div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- DISABLED -->
+    <tr>
+      <td class="state-lbl">Disabled</td>
+      <td class="cell">
+        <input class="inp is-disabled" value="Read only" disabled>
+        <div class="help">Unavailable</div>
+      </td>
+      <td class="cell">
+        <div class="inp-wrap">
+          <input class="inp trail is-disabled" type="password" value="secret" disabled>
+          <span class="trail-ico" style="opacity:.4">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="14" height="14"><ellipse cx="8" cy="8" rx="6" ry="4"/><circle cx="8" cy="8" r="1.5" fill="#AAA" stroke="none"/></svg>
+          </span>
+        </div>
+      </td>
+      <td class="cell">
+        <div class="inp-wrap">
+          <span class="lead-ico" style="opacity:.4">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#AAA" stroke-width="1.5" width="13" height="13"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>
+          </span>
+          <input class="inp is-disabled" placeholder="Search…" disabled>
+        </div>
+      </td>
+      <td class="cell">
+        <input class="inp is-disabled" type="number" value="0" disabled style="text-align:right">
+      </td>
+      <td class="cell">
+        <textarea class="ta is-disabled" disabled>Cannot edit this field.</textarea>
+      </td>
+      <td class="cell">
+        <select class="sel is-disabled" disabled><option>Option A</option></select>
+      </td>
+      <td class="cell">
+        <div class="inp-group is-disabled">
+          <span class="affix dis">https://</span>
+          <input class="bare dis" value="locked.io" disabled>
+        </div>
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="cb is-disabled"></span><span class="cb-lbl dis">Unchecked</span></label>
+          <label class="cb-wrap"><span class="cb is-disabled checked"><svg viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="1.8"><path d="M1.5 5l2.5 2.5 4.5-4"/></svg></span><span class="cb-lbl dis">Checked</span></label>
+        </div>
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <label class="cb-wrap"><span class="rb is-disabled"></span><span class="cb-lbl dis">Option A</span></label>
+          <label class="cb-wrap"><span class="rb is-disabled checked"></span><span class="cb-lbl dis">Option B</span></label>
+        </div>
+      </td>
+      <td class="cell">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+          <div class="tog is-disabled"></div>
+          <div class="tog on is-disabled"></div>
+        </div>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+</body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px 28px;background:#fff;font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif}
+  .title{font-size:11px;font-weight:700;color:#888;letter-spacing:1px;font-family:"Roboto",sans-serif;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 16px;max-width:620px}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .demo{width:88px;height:56px;background:#E9F3F8;border:1.5px solid #14C6DE}
+  .row{display:flex;gap:10px;align-items:baseline}
+  .name{font-size:13px;color:#222;font-weight:600;letter-spacing:.5px}
+  .val{font-size:12px;color:#AAA;font-family:"Roboto",sans-serif;font-weight:500;letter-spacing:.5px}
+  .spec-table{border-collapse:collapse;width:100%;margin-bottom:20px}
+  .spec-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#AAA;font-family:"Roboto",sans-serif;padding:6px 12px;border-bottom:1px solid #E8E8E8}
+  .spec-table td{font-size:12px;color:#444;padding:8px 12px;border-bottom:1px solid #F0F0F0;font-family:"Roboto",sans-serif;vertical-align:top}
+  .spec-table td:first-child{font-weight:600;color:#222;width:120px}
+  .tag{display:inline-block;background:#F4F4F4;border-radius:3px;padding:1px 6px;font-size:11px;font-family:"Roboto",sans-serif;color:#555;margin-right:4px}
+  .spec-hr{border:none;border-top:1px solid #E8E8E8;margin:8px 0 20px}
+</style></head><body>
+
+<table class="spec-table">
+  <thead><tr><th>Token</th><th>Value · 用途</th></tr></thead>
+  <tbody>
+    <tr><td>--radius-none</td><td><span class="tag">0px</span></td></tr>
+    <tr><td>--radius-sm</td><td><span class="tag">4px</span> · 按鈕、輸入框、dropdown item</td></tr>
+    <tr><td>--radius-md</td><td><span class="tag">8px</span> · 卡片、面板、dialog</td></tr>
+    <tr><td>--radius-lg</td><td><span class="tag">16px</span> · 大型卡片</td></tr>
+    <tr><td>--radius-xl</td><td><span class="tag">32px</span></td></tr>
+    <tr><td>--radius-2xl</td><td><span class="tag">48px</span></td></tr>
+    <tr><td>--radius-round</td><td><span class="tag">999px</span> · Chip、pill、avatar（全圓）</td></tr>
+  </tbody>
+</table>
+<hr class="spec-hr">
+
+  <div class="title">Radius</div>
+  <div class="grid">
+    <div class="cell"><div class="demo" style="border-radius:0"></div><div class="row"><div class="name">none</div><div class="val">0</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:4px"></div><div class="row"><div class="name">sm</div><div class="val">4</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:8px"></div><div class="row"><div class="name">md</div><div class="val">8</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:16px"></div><div class="row"><div class="name">lg</div><div class="val">16</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:32px"></div><div class="row"><div class="name">xl</div><div class="val">32</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:48px"></div><div class="row"><div class="name">2xl</div><div class="val">48</div></div></div>
+    <div class="cell"><div class="demo" style="border-radius:999px"></div><div class="row"><div class="name">round</div><div class="val">999</div></div></div>
+  </div>
+</body></html>

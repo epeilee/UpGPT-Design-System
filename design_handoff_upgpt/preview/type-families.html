@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:#fff}
+  .g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .c{border:1px solid #E8E8E8;border-radius:8px;padding:16px;background:#fff}
+  .tag{font-size:10px;font-weight:700;color:#666;letter-spacing:1px;font-family:"Roboto",sans-serif;margin-bottom:8px}
+  .seg{font-family:"Segoe UI",system-ui,sans-serif}
+  .noto{font-family:"Noto Sans TC","Segoe UI",sans-serif}
+  .big{font-size:24px;font-weight:700;letter-spacing:.5px;color:#000;line-height:1.3;margin-bottom:6px}
+  .sm{font-size:14px;font-weight:400;letter-spacing:.5px;color:#444;line-height:1.6}
+  .num{font-family:"Roboto",sans-serif}
+</style></head><body>
+<div class="g">
+  <div class="c">
+    <div class="tag">EN · SEGOE UI</div>
+    <div class="big seg">User ID / Password</div>
+    <div class="sm seg">Sign in with your corporate account to start a new thread.</div>
+  </div>
+  <div class="c">
+    <div class="tag">TC · NOTO SANS TC</div>
+    <div class="big noto">帳號密碼驗證</div>
+    <div class="sm noto">請使用公司帳號登入，開始新的對話。</div>
+  </div>
+  <div class="c" style="grid-column:span 2">
+    <div class="tag">MIXED INLINE · SEGOE UI → NOTO SANS TC FALLBACK</div>
+    <div class="big" style="font-family:'Segoe UI','Noto Sans TC',sans-serif">iPhone 16 的規格及售價 — Apple Intelligence ready</div>
+    <div class="sm num" style="margin-top:6px">Data / numbers rendered in Roboto: $799 · $899 · $999 · $1,199</div>
+  </div>
+</div>
+</body></html>

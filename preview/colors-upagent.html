@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: var(--bg-canvas); padding: 24px; font-family: var(--font-ui); }
+  .section-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #AAA; font-family: var(--font-number); margin: 0 0 10px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px; }
+  .grid-wide { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .sw { border-radius: 8px; overflow: hidden; border: 1px solid var(--border-subtle); background: #fff; }
+  .chip {
+    height: 72px; display: flex; align-items: flex-end; padding: 8px 10px;
+    font-size: 11px; font-weight: 600; font-family: var(--font-number);
+  }
+  .chip.small { height: 52px; }
+  .meta {
+    padding: 8px 10px; font-size: 11px; color: var(--fg-3);
+    display: flex; justify-content: space-between; font-family: var(--font-number);
+  }
+  .meta b { color: var(--fg-1); font-weight: 600; font-family: var(--font-ui); }
+  hr { border: none; border-top: 1px solid #E8E8E8; margin: 4px 0 24px; }
+</style></head><body>
+
+<!-- Steel Blue (primary) -->
+<div class="section-label">Steel Blue — Primary</div>
+<div class="grid">
+  <div class="sw"><div class="chip" style="background:#E8F4F9">100</div><div class="meta"><b>Blue</b><span>E8F4F9</span></div></div>
+  <div class="sw"><div class="chip" style="background:#C8E5F1">200</div><div class="meta"><b>Blue</b><span>C8E5F1</span></div></div>
+  <div class="sw"><div class="chip" style="background:#96CCDE">300</div><div class="meta"><b>Blue</b><span>96CCDE</span></div></div>
+  <div class="sw"><div class="chip" style="background:#68AECA">400</div><div class="meta"><b>Blue</b><span>68AECA</span></div></div>
+  <div class="sw"><div class="chip" style="background:#4694B5;color:#fff">500 · primary</div><div class="meta"><b>Blue</b><span>4694B5</span></div></div>
+  <div class="sw"><div class="chip" style="background:#357EA0;color:#fff">600</div><div class="meta"><b>Blue</b><span>357EA0</span></div></div>
+  <div class="sw"><div class="chip" style="background:#266689;color:#fff">700</div><div class="meta"><b>Blue</b><span>266689</span></div></div>
+  <div class="sw"><div class="chip" style="background:#1A4E6B;color:#fff">800</div><div class="meta"><b>Blue</b><span>1A4E6B</span></div></div>
+  <div class="sw"><div class="chip" style="background:#0F3550;color:#fff">900</div><div class="meta"><b>Blue</b><span>0F3550</span></div></div>
+</div>
+
+<!-- Yellow (accent) -->
+<div class="section-label">Yellow — Accent</div>
+<div class="grid">
+  <div class="sw"><div class="chip" style="background:#FFFDE0">100</div><div class="meta"><b>Yellow</b><span>FFFDE0</span></div></div>
+  <div class="sw"><div class="chip" style="background:#FFF0A0">200</div><div class="meta"><b>Yellow</b><span>FFF0A0</span></div></div>
+  <div class="sw"><div class="chip" style="background:#FFE566">300</div><div class="meta"><b>Yellow</b><span>FFE566</span></div></div>
+  <div class="sw"><div class="chip" style="background:#FFDA47">400 · accent</div><div class="meta"><b>Yellow</b><span>FFDA47</span></div></div>
+  <div class="sw"><div class="chip" style="background:#F0C000">500</div><div class="meta"><b>Yellow</b><span>F0C000</span></div></div>
+  <div class="sw"><div class="chip" style="background:#C49900;color:#fff">600</div><div class="meta"><b>Yellow</b><span>C49900</span></div></div>
+  <div class="sw"><div class="chip" style="background:#977500;color:#fff">700</div><div class="meta"><b>Yellow</b><span>977500</span></div></div>
+</div>
+
+
+</body></html>

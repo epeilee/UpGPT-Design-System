@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpGPT Design System</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: "Segoe UI", "Noto Sans TC", system-ui, sans-serif;
+    background: #FCFBF7;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid #E8E8E8;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-logo svg { flex-shrink: 0; }
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: .3px;
+  }
+  .topbar-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #14C6DE;
+    font-family: "Roboto", sans-serif;
+    padding: 2px 8px;
+    border: 1px solid #14C6DE;
+    border-radius: 3px;
+  }
+  .topbar-spacer { flex: 1; }
+  .topbar-meta {
+    font-size: 11px;
+    color: #AAA;
+    font-family: "Roboto", sans-serif;
+    letter-spacing: .3px;
+  }
+
+  /* ── Body layout ── */
+  .body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    background: #F3F3EE;
+    border-right: 1px solid #E8E8E8;
+    overflow-y: auto;
+    padding: 16px 0 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: #CCC; border-radius: 2px; }
+
+  .nav-group-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #AAA;
+    font-family: "Roboto", sans-serif;
+    padding: 12px 16px 4px;
+  }
+  .nav-group-label:first-child { padding-top: 4px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: #555;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: background .1s, color .1s, border-color .1s;
+    user-select: none;
+    letter-spacing: .3px;
+  }
+  .nav-item:hover { background: rgba(20,198,222,.06); color: #222; }
+  .nav-item.active {
+    background: rgba(20,198,222,.1);
+    border-left-color: #14C6DE;
+    color: #14C6DE;
+    font-weight: 600;
+  }
+  .nav-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #CCC;
+    flex-shrink: 0;
+  }
+  .nav-item.active .dot { background: #14C6DE; }
+
+  /* ── Main content ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FCFBF7;
+  }
+
+  .section-header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid #E8E8E8;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .section-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: .3px;
+    margin: 0 0 2px;
+  }
+  .section-header p {
+    font-size: 11px;
+    color: #888;
+    font-family: "Roboto", sans-serif;
+    letter-spacing: .3px;
+    margin: 0;
+  }
+
+  .iframe-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .iframe-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #fff;
+  }
+
+  /* ── Welcome screen ── */
+  .welcome {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #AAA;
+  }
+  .welcome svg { opacity: .3; }
+  .welcome p { font-size: 13px; letter-spacing: .3px; }
+
+  /* ── Token grid (shown for overview) ── */
+  .overview {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    align-content: start;
+  }
+  .overview::-webkit-scrollbar { width: 6px; }
+  .overview::-webkit-scrollbar-track { background: transparent; }
+  .overview::-webkit-scrollbar-thumb { background: #CCC; border-radius: 3px; }
+
+  .ov-card {
+    background: #fff;
+    border: 1px solid #E8E8E8;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .12s, border-color .12s;
+  }
+  .ov-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.08); border-color: #CCC; }
+  .ov-card-preview {
+    height: 110px;
+    background: #F9F9F9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .ov-card-preview iframe {
+    width: 200%;
+    height: 200%;
+    transform: scale(.5);
+    transform-origin: top left;
+    border: none;
+    pointer-events: none;
+  }
+  .ov-card-info {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ov-card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: .3px;
+  }
+  .ov-card-group {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #AAA;
+    font-family: "Roboto", sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <!-- UpGPT wordmark simplified inline -->
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="6" fill="#14C6DE"/>
+      <path d="M7 14c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3" fill="#fff"/>
+      <path d="M19 19l2.5 2.5" stroke="#FFCC00" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="topbar-title">UpGPT Design System</span>
+  </div>
+  <span class="topbar-tag">v1.0</span>
+  <div class="topbar-spacer"></div>
+  <span class="topbar-meta">UpDay · 2026</span>
+</div>
+
+<!-- Body -->
+<div class="body">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="nav-group-label">Overview</div>
+    <div class="nav-item active" data-section="overview" data-title="Overview" data-desc="All design system components at a glance">
+      <span class="dot"></span>Overview
+    </div>
+
+    <div class="nav-group-label">Brand</div>
+    <div class="nav-item" data-section="preview/logo.html" data-title="Logo" data-desc="Wordmark, symbol, clearspace and usage rules">
+      <span class="dot"></span>Logo
+    </div>
+
+    <div class="nav-group-label">Colors</div>
+    <div class="nav-item" data-section="preview/colors-primary.html" data-title="Primary Colors" data-desc="Cyan-Blue brand scale and Portal Blue">
+      <span class="dot"></span>Primary
+    </div>
+    <div class="nav-item" data-section="preview/colors-neutrals.html" data-title="Neutral Colors" data-desc="Grey ramp from white to near-black">
+      <span class="dot"></span>Neutrals
+    </div>
+    <div class="nav-item" data-section="preview/colors-semantic.html" data-title="Semantic Colors" data-desc="Success, warning, danger, info scales">
+      <span class="dot"></span>Semantic
+    </div>
+
+    <div class="nav-group-label">Typography</div>
+    <div class="nav-item" data-section="preview/type-families.html" data-title="Type Families" data-desc="Segoe UI · Noto Sans TC · Roboto">
+      <span class="dot"></span>Families
+    </div>
+    <div class="nav-item" data-section="preview/type-display.html" data-title="Type · Display" data-desc="H1–H5 heading scale">
+      <span class="dot"></span>Display
+    </div>
+    <div class="nav-item" data-section="preview/type-body.html" data-title="Type · Body" data-desc="P1, P2, P3 body and assistive text">
+      <span class="dot"></span>Body
+    </div>
+
+    <div class="nav-group-label">Tokens</div>
+    <div class="nav-item" data-section="preview/spacing.html" data-title="Spacing" data-desc="8-step spacing ramp">
+      <span class="dot"></span>Spacing
+    </div>
+    <div class="nav-item" data-section="preview/radii.html" data-title="Radii" data-desc="Border radius scale">
+      <span class="dot"></span>Radii
+    </div>
+    <div class="nav-item" data-section="preview/shadows.html" data-title="Shadows" data-desc="Named elevation and directional shadows">
+      <span class="dot"></span>Shadows
+    </div>
+
+    <div class="nav-group-label">Components</div>
+    <div class="nav-item" data-section="preview/buttons.html" data-title="Buttons" data-desc="Primary, outline, icon · Blue, error, grey · M/S sizes">
+      <span class="dot"></span>Buttons
+    </div>
+    <div class="nav-item" data-section="preview/inputs.html" data-title="Inputs" data-desc="Text, password, search, select, checkbox, radio, toggle">
+      <span class="dot"></span>Inputs
+    </div>
+    <div class="nav-item" data-section="preview/chips-badges.html" data-title="Chips &amp; Badges" data-desc="Filter chips, status badges, count badges">
+      <span class="dot"></span>Chips &amp; Badges
+    </div>
+    <div class="nav-item" data-section="preview/cards.html" data-title="Cards" data-desc="Surface cards, reference cards, hover states">
+      <span class="dot"></span>Cards
+    </div>
+    <div class="nav-item" data-section="preview/icons.html" data-title="Icons" data-desc="Material Symbols + product glyphs">
+      <span class="dot"></span>Icons
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main" id="main">
+
+    <!-- Section header -->
+    <div class="section-header" id="section-header">
+      <h1 id="section-title">Overview</h1>
+      <p id="section-desc">All design system components at a glance</p>
+    </div>
+
+    <!-- Overview grid (default view) -->
+    <div class="overview" id="overview-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <!-- iFrame container (hidden by default) -->
+    <div class="iframe-wrap" id="iframe-wrap" style="display:none">
+      <iframe id="content-frame" src="" title="Design System Section"></iframe>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const sections = [
+    { id: 'preview/logo.html',           name: 'Logo',           group: 'Brand' },
+    { id: 'preview/colors-primary.html', name: 'Primary',        group: 'Colors' },
+    { id: 'preview/colors-neutrals.html',name: 'Neutrals',       group: 'Colors' },
+    { id: 'preview/colors-semantic.html',name: 'Semantic',       group: 'Colors' },
+    { id: 'preview/type-families.html',  name: 'Families',       group: 'Typography' },
+    { id: 'preview/type-display.html',   name: 'Display',        group: 'Typography' },
+    { id: 'preview/type-body.html',      name: 'Body',           group: 'Typography' },
+    { id: 'preview/spacing.html',        name: 'Spacing',        group: 'Tokens' },
+    { id: 'preview/radii.html',          name: 'Radii',          group: 'Tokens' },
+    { id: 'preview/shadows.html',        name: 'Shadows',        group: 'Tokens' },
+    { id: 'preview/buttons.html',        name: 'Buttons',        group: 'Components' },
+    { id: 'preview/inputs.html',         name: 'Inputs',         group: 'Components' },
+    { id: 'preview/chips-badges.html',   name: 'Chips & Badges', group: 'Components' },
+    { id: 'preview/cards.html',          name: 'Cards',          group: 'Components' },
+    { id: 'preview/icons.html',          name: 'Icons',          group: 'Components' },
+  ];
+
+  const overviewGrid  = document.getElementById('overview-grid');
+  const iframeWrap    = document.getElementById('iframe-wrap');
+  const contentFrame  = document.getElementById('content-frame');
+  const sectionTitle  = document.getElementById('section-title');
+  const sectionDesc   = document.getElementById('section-desc');
+  const navItems      = document.querySelectorAll('.nav-item');
+
+  // Build overview cards
+  sections.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'ov-card';
+    card.dataset.section = s.id;
+    card.innerHTML = `
+      <div class="ov-card-preview">
+        <iframe src="${s.id}" tabindex="-1" aria-hidden="true"></iframe>
+      </div>
+      <div class="ov-card-info">
+        <span class="ov-card-name">${s.name}</span>
+        <span class="ov-card-group">${s.group}</span>
+      </div>`;
+    card.addEventListener('click', () => {
+      const nav = document.querySelector(`.nav-item[data-section="${s.id}"]`);
+      if (nav) nav.click();
+    });
+    overviewGrid.appendChild(card);
+  });
+
+  function navigate(section, title, desc) {
+    // Update header
+    sectionTitle.textContent = title;
+    sectionDesc.textContent  = desc;
+
+    if (section === 'overview') {
+      iframeWrap.style.display  = 'none';
+      overviewGrid.style.display = '';
+    } else {
+      overviewGrid.style.display = 'none';
+      iframeWrap.style.display   = '';
+      contentFrame.src = section;
+    }
+
+    // Active state
+    navItems.forEach(n => n.classList.toggle('active', n.dataset.section === section));
+  }
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      navigate(item.dataset.section, item.dataset.title, item.dataset.desc);
+    });
+  });
+
+  // Default: overview
+  navigate('overview', 'Overview', 'All design system components at a glance');
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:32px 28px;background:#FFFFFF;font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif;color:#222}
+  h3{font-family:"Roboto",sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;color:#888;margin:0 0 6px;text-transform:uppercase}
+  .sub{font-size:11px;color:#999;font-family:"Roboto",sans-serif;letter-spacing:.3px;margin-bottom:32px}
+
+  /* ── Spec table ── */
+  .spec-table{border-collapse:collapse;width:100%;margin-bottom:28px}
+  .spec-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#AAA;font-family:"Roboto",sans-serif;padding:6px 12px;border-bottom:1px solid #E8E8E8}
+  .spec-table td{font-size:12px;color:#444;padding:8px 12px;border-bottom:1px solid #F0F0F0;font-family:"Roboto",sans-serif;vertical-align:top}
+  .spec-table td:first-child{font-weight:600;color:#222;width:160px}
+  .tag{display:inline-block;background:#F4F4F4;border-radius:3px;padding:1px 6px;font-size:11px;font-family:"Roboto",sans-serif;color:#555;margin-right:4px}
+  .spec-hr{border:none;border-top:1px solid #E8E8E8;margin:8px 0 28px}
+  .matrix{display:grid;grid-template-columns:120px repeat(3,1fr);gap:28px 24px;align-items:center;max-width:920px}
+  .col-hdr{font-family:"Roboto",sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;color:#888;text-transform:uppercase;text-align:center;padding-bottom:8px;border-bottom:1px solid #EEE}
+  .row-hdr{font-family:"Roboto",sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;color:#888;text-transform:uppercase}
+
+  .size-sep{grid-column:1 / -1;margin:26px 0 2px;font-family:"Roboto",sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#14C6DE;border-top:1px solid #EEE;padding-top:18px}
+
+  /* ===== Chip base ===== */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:"Segoe UI","Noto Sans TC",system-ui,sans-serif;
+    font-weight:400;
+    letter-spacing:.3px;
+    border:1px solid transparent;
+    border-radius:16px;
+    white-space:nowrap;
+    user-select:none;
+    cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .chip.m{ font-size:14px; padding:6px 14px; line-height:20px; }
+  .chip.s{ font-size:12px; padding:4px 10px; line-height:16px; }
+
+  .chip .ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0}
+  .chip.s .ico{width:16px;height:16px}
+  .chip .close{opacity:.7}
+  .chip .close:hover{opacity:1}
+
+  /* ===== Interactive grey chip ===== */
+  .grey{
+    background:#F4F4F4;
+    color:#666;
+    border-color:#CCCCCC;
+  }
+  .grey:hover{
+    background:#E8E8E8;
+    color:#666;
+    border-color:#CCCCCC;
+  }
+  .grey:active{
+    background:#E8E8E8;
+    color:#444;
+    border-color:#999999;
+  }
+
+  /* ===== Interactive blue chip ===== */
+  .blue{
+    background:#FFFFFF;
+    color:#666;
+    border-color:#CCCCCC;
+  }
+  .blue:hover{
+    background:#E9F3F8;
+    color:#666;
+    border-color:#14C6DE;
+  }
+  .blue:active{
+    background:#D6F7FF;
+    color:#444;
+    border-color:#14C6DE;
+  }
+
+  .cell{display:flex;justify-content:center;align-items:center;min-height:40px}
+
+  .legend{
+    margin-top:40px;padding:16px 20px;background:#FAFAFA;border:1px dashed #E5E5E5;border-radius:8px;
+    font-family:"Roboto",sans-serif;font-size:11px;color:#666;letter-spacing:.3px;line-height:1.8;max-width:880px
+  }
+  .legend b{color:#222;font-weight:700}
+  .legend code{font-family:ui-monospace,Menlo,monospace;background:#fff;border:1px solid #EEE;padding:1px 6px;border-radius:4px;font-size:10px}
+</style></head><body>
+
+<table class="spec-table">
+  <thead><tr><th>Property</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Shape</td><td>radius <span class="tag">16px</span> pill</td></tr>
+    <tr><td>Size M</td><td>font <span class="tag">14px</span> · padding <span class="tag">6px 14px</span> · icon <span class="tag">20px</span></td></tr>
+    <tr><td>Size S</td><td>font <span class="tag">12px</span> · padding <span class="tag">4px 10px</span> · icon <span class="tag">16px</span></td></tr>
+    <tr><td>Variant — Grey</td><td>bg <span class="tag">#F4F4F4</span> · border <span class="tag">#CCC</span> · text <span class="tag">#666</span></td></tr>
+    <tr><td>Variant — Blue</td><td>bg <span class="tag">#FFF</span> · border <span class="tag">#CCC</span> · text <span class="tag">#666</span> (selected: border+text <span class="tag">#14C6DE</span>)</td></tr>
+    <tr><td>State — Hover</td><td>Grey → bg <span class="tag">#E8E8E8</span> · Blue → bg <span class="tag">#E9F3F8</span> border <span class="tag">#14C6DE</span></td></tr>
+    <tr><td>State — Active</td><td>Grey → border <span class="tag">#999</span> text <span class="tag">#444</span> · Blue → bg <span class="tag">#D6F7FF</span></td></tr>
+    <tr><td>Font</td><td>Segoe UI Regular 400 · tracking 0.3px</td></tr>
+  </tbody>
+</table>
+<hr class="spec-hr">
+
+  <h3>Chips</h3>
+  <div class="sub">Interactive · hover / active driven by CSS · Grey & Blue · Size M + S · icon 20px</div>
+
+  <div class="matrix">
+
+    <!-- column headers -->
+    <div></div>
+    <div class="col-hdr">No icon</div>
+    <div class="col-hdr">Left icon</div>
+    <div class="col-hdr">Left + Close</div>
+
+    <!-- ===== SIZE M ===== -->
+    <div class="size-sep">Size M · 14px · padding 6 / 14 · icon 20</div>
+
+    <div class="row-hdr">Grey</div>
+    <div class="cell"><span class="chip m grey">Default</span></div>
+    <div class="cell"><span class="chip m grey"><span class="ico"></span><span>Default</span></span></div>
+    <div class="cell"><span class="chip m grey"><span class="ico"></span><span>Default</span><span class="ico close">×</span></span></div>
+
+    <div class="row-hdr">Blue</div>
+    <div class="cell"><span class="chip m blue">Default</span></div>
+    <div class="cell"><span class="chip m blue"><span class="ico"></span><span>Default</span></span></div>
+    <div class="cell"><span class="chip m blue"><span class="ico"></span><span>Default</span><span class="ico close">×</span></span></div>
+
+    <!-- ===== SIZE S ===== -->
+    <div class="size-sep">Size S · 12px · padding 4 / 10 · icon 16</div>
+
+    <div class="row-hdr">Grey</div>
+    <div class="cell"><span class="chip s grey">small chip</span></div>
+    <div class="cell"><span class="chip s grey"><span class="ico"></span><span>small chip</span></span></div>
+    <div class="cell"><span class="chip s grey"><span class="ico"></span><span>small chip</span><span class="ico close">×</span></span></div>
+
+    <div class="row-hdr">Blue</div>
+    <div class="cell"><span class="chip s blue">small chip</span></div>
+    <div class="cell"><span class="chip s blue"><span class="ico"></span><span>small chip</span></span></div>
+    <div class="cell"><span class="chip s blue"><span class="ico"></span><span>small chip</span><span class="ico close">×</span></span></div>
+
+  </div>
+
+  <div class="legend">
+    <div><b>Grey</b> — default: <code>bg #F4F4F4 · border #CCC · text #666</code> &nbsp;·&nbsp; hover: <code>bg #E8E8E8</code> &nbsp;·&nbsp; active: <code>border #999 · text #444</code></div>
+    <div style="margin-top:6px"><b>Blue</b> — default: <code>bg #FFF · border #CCC · text #666</code> &nbsp;·&nbsp; hover: <code>bg #E9F3F8 · border #14C6DE</code> &nbsp;·&nbsp; active: <code>bg #D6F7FF · border #14C6DE · text #444</code></div>
+    <div style="margin-top:10px;color:#999">Hover any chip to preview. Press &amp; hold to see the active state.</div>
+  </div>
+
+  <!-- Replace placeholder .ico spans with a simple inline SVG globe -->
+  <script>
+    const svg = `<svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+    document.querySelectorAll('.chip .ico:not(.close)').forEach(el=>{el.innerHTML = svg});
+  </script>
+
+</body></html>
